@@ -1,0 +1,29 @@
+# Node modules
+node_modules/
+server/node_modules/
+src/cef/node_modules/
+**/node_modules/
+
+# Dependencies
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Client packages
+server/client_packages/cef/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+

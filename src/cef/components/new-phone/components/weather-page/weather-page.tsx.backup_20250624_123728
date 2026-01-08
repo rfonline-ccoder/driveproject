@@ -1,0 +1,181 @@
+import React, { Component } from "react";
+import { LangString } from "../../../../modules/lang";
+import { CustomEvent } from "../../../../modules/custom.event";
+
+interface WeatherData {
+  city: string;
+  temperature: number;
+  description: string;
+  humidity: number;
+  windSpeed: number;
+  icon: string;
+  isLoading: boolean;
+}
+
+interface WeatherPageProps {}
+
+interface WeatherPageState {
+  selectedCity: string;
+  weatherData: WeatherData;
+  cities: { name: string; value: string; isRealWeather: boolean }[];
+}
+
+export class WeatherPage extends Component<WeatherPageProps, WeatherPageState> {
+  constructor(props: WeatherPageProps) {
+    super(props);
+
+    this.state = {
+      selectedCity: "los-santos",
+      weatherData: {
+        city: "",
+        temperature: 0,
+        description: "",
+        humidity: 0,
+        windSpeed: 0,
+        icon: "",
+        isLoading: true,
+      },
+      cities: [
+        { name: LangString("phone.weather.city.los-santos"), value: "los-santos", isRealWeather: false },
+        { name: LangString("phone.weather.city.moscow"), value: "moscow", isRealWeather: true },
+        { name: LangString("phone.weather.city.minsk"), value: "minsk", isRealWeather: true },
+        { name: LangString("phone.weather.city.new-york"), value: "new-york", isRealWeather: true },
+        { name: LangString("phone.weather.city.dubai"), value: "dubai", isRealWeather: true },
+        { name: LangString("phone.weather.city.berlin"), value: "berlin", isRealWeather: true },
+      ],
+    };
+  }
+
+  componentDidMount() {
+    this.loadWeatherData();
+    
+    // Регистрируем событие для получения данных о погоде
+    CustomEvent.register("phone:weather:data", (data: WeatherData) => {
+      this.setState({
+        weatherData: {
+          ...data,
+          isLoading: false,
+        },
+      });
+    });
+  }
+
+  loadWeatherData = () => {
+    this.setState(prevState => ({
+      weatherData: {
+        ...prevState.weatherData,
+        isLoading: true,
+      },
+    }));
+
+    // Запрашиваем данные о погоде с сервера
+    CustomEvent.triggerServer("phone:weather:request", this.state.selectedCity);
+  };
+
+  handleCityChange = (cityValue: string) => {
+    this.setState({ selectedCity: cityValue }, () => {
+      this.loadWeatherData();
+    });
+  };
+
+  getWeatherIcon = (iconCode: string) => {
+    // Простая мапа иконок погоды
+    const iconMap: { [key: string]: string } = {
+      "01d": "☀️", "01n": "🌙",
+      "02d": "⛅", "02n": "⛅",
+      "03d": "☁️", "03n": "☁️",
+      "04d": "☁️", "04n": "☁️",
+      "09d": "🌧️", "09n": "🌧️",
+      "10d": "🌦️", "10n": "🌦️",
+      "11d": "⛈️", "11n": "⛈️",
+      "13d": "❄️", "13n": "❄️",
+      "50d": "🌫️", "50n": "🌫️",
+      "clear": "☀️",
+      "clouds": "☁️",
+      "rain": "🌧️",
+      "snow": "❄️",
+      "fog": "🌫️",
+    };
+    return iconMap[iconCode] || "🌤️";
+  };
+
+  render() {
+    const { selectedCity, weatherData, cities } = this.state;
+
+    return (
+      <div className="np-weather-page">
+        <div className="np-weather-header">
+          <h2>{LangString("phone.weather.title")}</h2>
+        </div>
+
+        <div className="np-weather-city-selector">
+          <select 
+            value={selectedCity} 
+            onChange={(e) => this.handleCityChange(e.target.value)}
+            className="np-weather-select"
+          >
+            {cities.map((city) => (
+              <option key={city.value} value={city.value}>
+                {city.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="np-weather-content">
+          {weatherData.isLoading ? (
+            <div className="np-weather-loading">
+              <div className="np-weather-spinner"></div>
+              <p>{LangString("phone.weather.loading")}</p>
+            </div>
+          ) : (
+            <div className="np-weather-data">
+              <div className="np-weather-main">
+                <div className="np-weather-icon">
+                  {this.getWeatherIcon(weatherData.icon)}
+                </div>
+                <div className="np-weather-temp">
+                  {Math.round(weatherData.temperature)}°C
+                </div>
+                <div className="np-weather-city-name">
+                  {weatherData.city}
+                </div>
+                <div className="np-weather-description">
+                  {weatherData.description}
+                </div>
+              </div>
+
+              <div className="np-weather-details">
+                <div className="np-weather-detail">
+                  <span className="np-weather-detail-label">
+                    {LangString("phone.weather.humidity")}
+                  </span>
+                  <span className="np-weather-detail-value">
+                    {weatherData.humidity}%
+                  </span>
+                </div>
+                <div className="np-weather-detail">
+                  <span className="np-weather-detail-label">
+                    {LangString("phone.weather.wind-speed")}
+                  </span>
+                  <span className="np-weather-detail-value">
+                    {weatherData.windSpeed} м/с
+                  </span>
+                </div>
+              </div>
+
+              <div className="np-weather-refresh">
+                <button 
+                  className="np-weather-refresh-btn"
+                  onClick={this.loadWeatherData}
+                >
+                  {LangString("phone.weather.refresh")}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+} 

@@ -1,0 +1,290 @@
+@font-face {
+  font-family: "DKallisto";
+  src: url("../fonts/d_kallisto.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("../fonts/Gilroy-Light.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  font-family: "Quicksand", sans-serif;
+  overflow: hidden;
+  position: relative;
+  color: #ffffff;
+  height: 100vh;
+  margin: 0;
+}
+
+.container-box {
+  color: #ffffff;
+  font-family: "Quicksand", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-width: 1920px;
+  min-height: 1080px;
+  padding: 20px;
+}
+
+.paybox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  position: fixed; /* Или absolute, если родитель имеет position: relative */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  z-index: 9999;
+
+  .payment-box {
+    position: absolute;
+    width: 100vw;
+    height: 100vw;
+    border-radius: 5px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    .payment {
+      width: 750px;
+      height: 310px;
+      border-radius: 2px;
+      border: 0.5px solid #ffffff26;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 20px;
+
+      .top {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        h1 {
+          font-family: "DKallisto";
+          font-size: 24px;
+          font-weight: 400;
+        }
+
+        .exit-img {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 2px;
+          background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(153, 153, 153, 0.0765) 0%,
+            rgba(255, 255, 255, 0.0795) 100%
+          );
+          border: 0.5px solid #ffffff26;
+          cursor: pointer;
+          transition: 0.3s;
+
+          &:hover {
+            border: 0.5px solid #ff8c2180;
+            background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 33, 0.5) 0%, rgba(255, 140, 33, 0.265) 100%);
+          }
+        }
+      }
+
+      .payment-methods {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        .payment-method {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          width: 270px;
+          height: 70px;
+          border-radius: 2px;
+          background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(153, 153, 153, 0.0765) 0%,
+            rgba(255, 255, 255, 0.0795) 100%
+          );
+          border: 0.5px solid #ffffff26;
+          cursor: pointer;
+
+          &.selected,
+          &:hover {
+            border: 0.5px solid #ff8c2180;
+            background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 33, 0.5) 0%, rgba(255, 140, 33, 0.265) 100%);
+
+            .item-image {
+              background: radial-gradient(
+                50% 50% at 50% 50%,
+                rgba(255, 140, 33, 0.4) 0%,
+                rgba(255, 140, 33, 0.212) 100%
+              );
+              border: 0.5px solid #ff8c2166;
+            }
+          }
+
+          .payment-img {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 2px;
+            background: radial-gradient(
+              50% 50% at 50% 50%,
+              rgba(153, 153, 153, 0.0816) 0%,
+              rgba(255, 255, 255, 0.0848) 100%
+            );
+          }
+
+          .payment-summ {
+            h2 {
+              text-align: left;
+              font-family: "Gilroy";
+              font-size: 14px;
+              font-weight: 400;
+            }
+
+            h1 {
+              text-align: left;
+              font-family: "Gilroy";
+              font-size: 16px;
+              font-weight: 400;
+              margin-right: 10px;
+            }
+          }
+        }
+      }
+
+      .pay-fail {
+        min-height: 15px;
+        color: red;
+        font-weight: 500;
+        font-size: 18px;
+        text-align: center;
+      }
+
+      .buy {
+        width: 556px;
+        height: 50px;
+        padding: 15px 52px;
+        border-radius: 5px;
+        background: radial-gradient(50% 61.95% at 50% 50%, #ff7b00 0%, #db4900 100%);
+        box-shadow: 0px 0px 50px 0px #ff8c21 inset;
+        color: #ffffff;
+        transition: 0.3s;
+        cursor: pointer;
+        font-family: "Gilroy";
+        font-size: 16px;
+        border: none;
+
+        &:hover {
+          box-shadow: 0px 0px 20px #4b2c0f inset;
+        }
+      }
+      p {
+        color: red;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* Stilizează bara de scroll */
+  ::-webkit-scrollbar {
+    width: 5px; /* Lățimea scrollbar-ului */
+  }
+
+  /* Stilizează thumb-ul (partea care se mișcă pe scroll) */
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff; /* Culoarea thumb-ului */
+    border-radius: 5px; /* Colțuri rotunjite */
+  }
+
+  /* Stilizează track-ul (fundalul scrollbar-ului) */
+  ::-webkit-scrollbar-track {
+    background: #ffffff1a; /* Culoare de fundal pentru scrollbar */
+    border-radius: 5px; /* Colțuri rotunjite */
+  }
+}
+
+.shop_paybox {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(20, 20, 20, 0.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.shop_paybox_box {
+  background: rgba(30, 30, 30, 0.98);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+  padding: 2vw 3vw;
+  min-width: 420px;
+  min-height: 320px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: "Gilroy", sans-serif;
+}
+.payBoxButtons .shop_buy {
+  background: radial-gradient(50% 61.95% at 50% 50%, #ff7b00 0%, #db4900 100%);
+  box-shadow: 0px 0px 50px 0px #ff8c21 inset;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 18px;
+  font-family: "Gilroy", sans-serif;
+  font-weight: 700;
+  border: none;
+  padding: 15px 52px;
+  margin-right: 16px;
+  transition: 0.3s;
+}
+.payBoxButtons .shop_buy:hover {
+  background: radial-gradient(50% 61.95% at 50% 50%, #ff5d00 0%, #db3300 100%);
+}
+.payBoxButtons .shop_cancel {
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 18px;
+  font-family: "Gilroy", sans-serif;
+  font-weight: 700;
+  border: none;
+  padding: 15px 52px;
+  transition: 0.3s;
+}

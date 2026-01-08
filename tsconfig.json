@@ -1,0 +1,28 @@
+{
+	"compilerOptions": {
+		"baseUrl": "./",
+		"target": "ESNext",
+		"lib": ["ES5", "ES6", "ESNext"],
+		"moduleResolution": "node",
+		"module": "ES2015",
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"resolveJsonModule": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"isolatedModules": true,
+		"paths": {
+			"@/*": ["src/*"]
+		},
+		"typeRoots": ["node_modules/@types", "declaration/*"]
+	},
+	"include": ["src/**/*", "declaration/**/*"],
+	"exclude": ["cef"],
+
+	"references": [
+		{
+			"path": "src/client/tsconfig.json"
+		}
+	]
+}

@@ -1,0 +1,129 @@
+import React, { Component } from "react";
+import { LangString } from "../../../../modules/lang";
+import { CustomEvent } from "../../../../modules/custom.event";
+
+interface WeatherWidgetData {
+  city: string;
+  temperature: number;
+  description: string;
+  icon: string;
+  isLoading: boolean;
+}
+
+interface WeatherWidgetProps {
+  onWeatherClick: () => void;
+}
+
+interface WeatherWidgetState {
+  weatherData: WeatherWidgetData;
+  selectedCity: string;
+}
+
+export class WeatherWidget extends Component<WeatherWidgetProps, WeatherWidgetState> {
+  constructor(props: WeatherWidgetProps) {
+    super(props);
+
+    this.state = {
+      selectedCity: "los-santos",
+      weatherData: {
+        city: "",
+        temperature: 0,
+        description: "",
+        icon: "",
+        isLoading: true,
+      },
+    };
+  }
+
+  componentDidMount() {
+    this.loadWeatherData();
+    
+    // Регистрируем событие для получения данных о погоде
+    CustomEvent.register("phone:weather:widget:data", (data: WeatherWidgetData) => {
+      this.setState({
+        weatherData: {
+          ...data,
+          isLoading: false,
+        },
+      });
+    });
+
+    // Обновляем погоду каждые 5 минут
+    setInterval(() => {
+      this.loadWeatherData();
+    }, 5 * 60 * 1000);
+  }
+
+  loadWeatherData = () => {
+    this.setState(prevState => ({
+      weatherData: {
+        ...prevState.weatherData,
+        isLoading: true,
+      },
+    }));
+
+    // Запрашиваем данные о погоде с сервера для виджета
+    CustomEvent.triggerServer("phone:weather:widget:request", this.state.selectedCity);
+  };
+
+  getWeatherIcon = (iconCode: string) => {
+    // Простая мапа иконок погоды
+    const iconMap: { [key: string]: string } = {
+      "01d": "☀️", "01n": "🌙",
+      "02d": "⛅", "02n": "⛅",
+      "03d": "☁️", "03n": "☁️",
+      "04d": "☁️", "04n": "☁️",
+      "09d": "🌧️", "09n": "🌧️",
+      "10d": "🌦️", "10n": "🌦️",
+      "11d": "⛈️", "11n": "⛈️",
+      "13d": "❄️", "13n": "❄️",
+      "50d": "🌫️", "50n": "🌫️",
+      "clear": "☀️",
+      "clouds": "☁️",
+      "rain": "🌧️",
+      "snow": "❄️",
+      "fog": "🌫️",
+    };
+    return iconMap[iconCode] || "🌤️";
+  };
+
+  render() {
+    const { weatherData } = this.state;
+    const { onWeatherClick } = this.props;
+
+    return (
+      <div className="np-weather-widget" onClick={onWeatherClick}>
+        <div className="np-weather-widget-content">
+          {weatherData.isLoading ? (
+            <div className="np-weather-widget-loading">
+              <div className="np-weather-widget-spinner"></div>
+            </div>
+          ) : (
+            <>
+              <div className="np-weather-widget-main">
+                <div className="np-weather-widget-icon">
+                  {this.getWeatherIcon(weatherData.icon)}
+                </div>
+                <div className="np-weather-widget-info">
+                  <div className="np-weather-widget-left">
+                  <div className="np-weather-widget-temp">
+                    {Math.round(weatherData.temperature)}°C
+                  </div>
+                  <div className="np-weather-widget-city">
+                    {weatherData.city}
+                  </div>
+                </div>
+                  <div className="np-weather-widget-right">
+              <div className="np-weather-widget-description">
+                {weatherData.description}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+} 

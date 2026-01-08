@@ -1,0 +1,15 @@
+{
+	"maxplayers": 1000,
+	"name": "DRIVE RP by hesus",
+	"gamemode": "roleplay",
+	"stream-distance": 500.0,
+	"announce": true,
+	"csharp": "disabled",
+	"port": 22005,
+	"api-threading-debugging" : false,
+	"bind": "153.5.209.236",
+	"voice-chat": true,
+	"voice-chat-sample-rate": 16000,
+	"language": "ru",
+	"isBuild": false
+}

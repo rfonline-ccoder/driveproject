@@ -1,0 +1,235 @@
+/* Импорт шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* Основной контейнер лицензии */
+.licenseContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Карточка лицензии */
+.licenseCard {
+  position: relative;
+  width: 38rem;
+  height: 22rem;
+  min-width: 26rem;
+  border-radius: 1rem;
+  opacity: 0.9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: all;
+  box-shadow: 0 30px 68px 0 rgba(19, 18, 52, 0.75), 
+              inset 0 28px 101px 0 rgba(2, 0, 44, 0.51);
+  background: linear-gradient(135deg, rgb(15, 15, 15) 0%, rgb(99, 70, 255) 100%);
+  font-family: 'Montserrat', sans-serif;
+  user-select: none;
+}
+
+/* Заголовок с кнопками */
+.licenseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  height: 3rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Кнопка перемещения */
+.moveButton {
+  cursor: move;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.moveButton:hover {
+  opacity: 0.7;
+}
+
+/* Кнопка закрытия */
+.closeButton {
+  cursor: pointer;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.closeButton:hover {
+  opacity: 0.7;
+}
+
+/* Основной контент */
+.licenseContent {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 1.3fr 1fr;
+  gap: 1rem;
+  padding: 1rem 3rem;
+  color: #ffffff;
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Фоновые изображения для разных типов лицензий */
+.licenseContent.roadTransport {
+  background-image: url('./assets/pic/lic_1.png');
+}
+
+.licenseContent.waterTransport {
+  background-image: url('./assets/pic/lic_2.png');
+}
+
+.licenseContent.airTransport {
+  background-image: url('./assets/pic/lic_3.png');
+}
+
+.licenseContent.weaponLicense {
+  background-image: url('./assets/pic/lic_4.png');
+}
+
+/* Название лицензии */
+.licenseTitle {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.licenseLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.5rem;
+}
+
+.licenseName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  margin-bottom: 0.8rem;
+}
+
+.licenseExpiry {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* Код лицензии */
+.licenseCode {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.codeValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 0.1rem solid rgba(255, 255, 255, 0.6);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+}
+
+/* Имя владельца */
+.licenseOwner {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.ownerLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.3rem;
+}
+
+.ownerName {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Социальный номер */
+.licenseSerial {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.serialLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.3rem;
+}
+
+.serialNumber {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Анимации */
+.licenseCard {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .licenseCard {
+    width: 90vw;
+    height: auto;
+    min-height: 20rem;
+  }
+  
+  .licenseContent {
+    padding: 1rem 2rem;
+  }
+  
+  .licenseName {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,102 @@
+// Color variables (appears count calculates by raw css)
+@color0: #ffffff; // Appears 4 times
+
+.hud-chat {
+  margin-left: (20 / 16) * 1 * 1rem;
+  margin-top: (20 / 16) * 1 * 1rem;
+  width: (590 / 16) * 1 * 1rem;
+  .hud-chat-history-wrap {
+    height: 15vh;
+    margin-bottom: (13 / 16) * 1 * 1rem;
+    overflow: auto;
+    .hud-chat-history-item {
+      margin-bottom: (6 / 16) * 1 * 1rem;
+    }
+    .hud-chat-history-item-message {
+      align-items: center;
+      color: rgba(255, 255, 255, 0.45);
+      display: flex;
+      font-family: Gilroy;
+      font-size: (14 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 600;
+      gap: 8px;
+      line-height: normal;
+    }
+    .hud-chat-history-item-message-tag {
+      align-items: center;
+      border-radius: (4 / 16) * 1 * 1rem;
+      color: @color0;
+      display: flex;
+      font-family: Gilroy;
+      font-size: (12 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 600;
+      height: (22 / 16) * 1 * 1rem;
+      justify-content: center;
+      line-height: normal;
+      padding: 0 (8 / 16) * 1 * 1rem;
+    }
+    .hud-chat-history-item-message-tag-IC {
+      border: 1px solid @color0;
+    }
+    .hud-chat-history-item-message-tag-OOC {
+      border: 1px solid @color0;
+    }
+    .hud-chat-history-item-message-tag-Me {
+      background: #c2e857;
+    }
+    .hud-chat-history-item-message-tag-Do {
+      background: #ff7596;
+    }
+    .hud-chat-history-item-message-tag-Staff {
+      background: #ffe86f;
+      color: #202020;
+    }
+    .hud-chat-history-item-message-tag-Message {
+      background: #6fa8ff;
+    }
+  }
+  .hud-write-message {
+    align-items: center;
+    border-radius: (6 / 16) * 1 * 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    height: (50 / 16) * 1 * 1rem;
+    justify-content: space-between;
+    padding: 0 17px;
+    width: (478 / 16) * 1 * 1rem;
+    input {
+      background-color: transparent;
+      border: 0;
+      color: @color0;
+      font-family: Gilroy;
+      font-size: (15 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 600;
+      height: 100%;
+      line-height: normal;
+      outline: none;
+      user-select: none;
+      width: 90%;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: (16 / 16) * 1 * 1rem;
+      font-weight: 500;
+    }
+    button {
+      align-items: center;
+      background-color: transparent;
+      border: none;
+      display: flex;
+      justify-content: center;
+      outline: none;
+      user-select: none;
+      svg {
+        height: (14 / 16) * 1 * 1rem;
+        width: (14 / 16) * 1 * 1rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+// Color variables (appears count calculates by raw css)
+@color0: #ffffff; // Appears 2 times
+
+.hud-claimRewards {
+  align-items: flex-start;
+  background: url("./images/claimRewardsBack.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: (116 / 16) * 1 * 1rem;
+  padding-left: (25 / 16) * 1 * 1rem;
+  padding-top: (46 / 16) * 1 * 1rem;
+  position: absolute;
+  right: (425 / 16) * 1 * 1rem;
+  width: (284 / 16) * 1 * 1rem;
+  span {
+    &:nth-child(1) {
+      color: @color0;
+      font-family: Akrobat;
+      font-size: (19 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 900;
+      line-height: normal;
+      text-shadow: 0px 1px 10px rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+    }
+    &:nth-child(2) {
+      color: @color0;
+      font-family: Akrobat;
+      font-size: (13 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 900;
+      line-height: normal;
+      text-transform: uppercase;
+    }
+  }
+}

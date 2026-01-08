@@ -1,0 +1,120 @@
+// Color variables (appears count calculates by raw css)
+@color0: #ffffff; // Appears 4 times
+
+// Height variables (appears count calculates by raw css)
+@height0: (46 / 16) * 1 * 1rem; // Appears 2 times
+
+.hud-mapInfo {
+  align-items: center;
+  bottom: (21 / 16) * 1 * 1rem;
+  display: flex;
+  gap: (7 / 16) * 1 * 1rem;
+  left: (376 / 16) * 1 * 1rem;
+  position: absolute;
+}
+.hud-mapInfo-voice {
+  align-items: center;
+  background: #1e1e1e85;
+  border-radius: (4 / 16) * 1 * 1rem;
+  display: flex;
+  height: @height0;
+  justify-content: center;
+  width: (46 / 16) * 1 * 1rem;
+  svg {
+    height: (20 / 16) * 1 * 1rem;
+    width: (15.3 / 16) * 1 * 1rem;
+  }
+}
+.hud-mapInfo-voice-active {
+  svg {
+    path {
+      fill: rgba(176, 237, 45);
+    }
+  }
+}
+.hud-mapInfo-location {
+  align-items: center;
+  background: #1e1e1e85;
+  border-radius: (4 / 16) * 1 * 1rem;
+  display: flex;
+  gap: (7 / 16) * 1 * 1rem;
+  height: @height0;
+  justify-content: flex-start;
+  padding: 0 (16 / 16) * 1 * 1rem;
+  span {
+    color: white;
+    font-family: Gilroy;
+    font-size: (14 / 16) * 1 * 1rem;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+}
+.hud-mapInfo-location-safe {
+  background: rgba(12, 37, 0, 0.5);
+  span {
+    color: #6ad637;
+  }
+}
+.hud-money {
+  display: flex;
+  flex-direction: column;
+  gap: (5 / 16) * 1 * 1rem;
+  position: absolute;
+  right: (10 / 16) * 1 * 1rem;
+  top: (156 / 16) * 1 * 1rem;
+}
+.hud-money-cash {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  span {
+    &:nth-child(1) {
+      color: @color0;
+      font-family: Gilroy;
+      font-size: (14 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+      opacity: 0.35;
+      text-transform: uppercase;
+    }
+    &:nth-child(2) {
+      color: @color0;
+      font-family: Gilroy;
+      font-size: (26 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+      text-transform: uppercase;
+    }
+  }
+}
+.hud-money-bank {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  span {
+    &:nth-child(1) {
+      color: @color0;
+      font-family: Gilroy;
+      font-size: (14 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+      opacity: 0.35;
+      text-transform: uppercase;
+    }
+    &:nth-child(2) {
+      color: @color0;
+      font-family: Gilroy;
+      font-size: (18 / 16) * 1 * 1rem;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+  }
+}

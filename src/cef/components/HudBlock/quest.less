@@ -1,0 +1,83 @@
+// Color variables (appears count calculates by raw css)
+@color0: #ffffff; // Appears 2 times
+
+.hud-quest {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  top: (367 / 16) * 1 * 1rem;
+  gap: (18 / 16) * 1 * 1rem;
+  position: absolute;
+}
+.hud-quest-header {
+  align-items: center;
+  background: #ffe03f;
+  border-radius: 4px;
+  box-shadow: 0px 6px 16px 0px rgba(255, 224, 63, 0.5);
+  display: flex;
+  gap: (10 / 16) * 1 * 1rem;
+  height: (40 / 16) * 1 * 1rem;
+  padding: 0 (10 / 16) * 1 * 1rem;
+  span {
+    color: #000000;
+    font-family: Gilroy;
+    font-size: (14 / 16) * 1 * 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+}
+.hud-quest-list {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: (18 / 16) * 1 * 1rem;
+}
+.hud-quest-list-box {
+  align-items: flex-start;
+  display: flex;
+  gap: (10 / 16) * 1 * 1rem;
+}
+.hud-quest-list-box-text {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  width: (330 / 16) * 1 * 1rem;
+}
+.hud-quest-list-box-text-name {
+  color: @color0;
+  font-family: Gilroy;
+  font-size: (16 / 16) * 1 * 1rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+}
+.hud-quest-list-box-text-name-done {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.hud-quest-list-box-text-desc {
+  color: @color0;
+  font-family: Gilroy;
+  font-size: (15 / 16) * 1 * 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  opacity: 0.5;
+}
+.hud-quest-list-box-target {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  svg {
+    width: (20 / 16) * 1 * 1rem;
+    height: (20 / 16) * 1 * 1rem;
+  }
+}
+.hud-quest-list-box-target-done {
+  svg {
+    path {
+      fill: rgba(255, 255, 255, 0.5);
+    }
+  }
+}

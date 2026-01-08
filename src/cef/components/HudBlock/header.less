@@ -1,0 +1,181 @@
+ // Color variables (appears count calculates by raw css)
+ @color0: #ffffff; // Appears 5 times
+
+ .hud-top-right {
+   align-items: flex-end;
+   display: flex;
+   flex-direction: column;
+   position: absolute;
+   right: (10 / 16) * 1 * 1rem;
+   .hud-main-info {
+     align-items: center;
+     display: flex;
+     margin-top: (30 / 16) * 1 * 1rem;
+   }
+   .hud-main-info-box-default {
+     align-items: flex-end;
+     display: flex;
+     flex-direction: column;
+     gap: (2 / 16) * 1 * 1rem;
+     &:nth-child(2) {
+       margin-left: (31 / 16) * 1 * 1rem;
+       margin-right: (21 / 16) * 1 * 1rem;
+     }
+     span {
+       &:nth-child(1) {
+         color: @color0;
+         font-family: Gilroy;
+         font-size: (12 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 600;
+         line-height: normal;
+         opacity: 0.5;
+       }
+       &:nth-child(2) {
+         color: @color0;
+         font-family: Gilroy;
+         font-size: (14 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 800;
+         line-height: normal;
+       }
+     }
+   }
+   .hud-main-info-box-line {
+     background: linear-gradient(
+       to bottom,
+       rgba(255, 255, 255, 0) 0%,
+       rgba(255, 255, 255, 1) 50%,
+       rgba(255, 255, 255, 0) 100%
+     );
+     height: (32 / 16) * 1 * 1rem;
+     opacity: 0.7;
+     width: (1 / 16) * 1 * 1rem;
+   }
+   .hud-main-info-box-date {
+     align-items: center;
+     display: flex;
+     flex-direction: column;
+     gap: (2 / 16) * 1 * 1rem;
+     margin-left: (18.5 / 16) * 1 * 1rem;
+     margin-right: (10 / 16) * 1 * 1rem;
+     span {
+       &:nth-child(1) {
+         color: @color0;
+         font-family: Gilroy;
+         font-size: (18 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 800;
+         line-height: normal;
+       }
+       &:nth-child(2) {
+         color: rgba(255, 255, 255, 0.7);
+         font-family: Gilroy;
+         font-size: (12 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 800;
+         line-height: normal;
+         text-transform: uppercase;
+       }
+     }
+   }
+   .hud-main-info-box-logo {
+     align-items: center;
+     background: rgba(255, 255, 255, 0.1);
+     border-radius: (4 / 16) * 1 * 1rem;
+     display: flex;
+     height: (40 / 16) * 1 * 1rem;
+     justify-content: center;
+     position: relative;
+     width: (40 / 16) * 1 * 1rem;
+     svg {
+       height: (14.66 / 16) * 1 * 1rem;
+       width: (22 / 16) * 1 * 1rem;
+     }
+   }
+   .hud-main-info-box-logo-flag {
+     position: absolute;
+     right: (-2 / 16) * 1 * 1rem;
+     top: (-10 / 16) * 1 * 1rem;
+     svg {
+       height: (9 / 16) * 1 * 1rem;
+       width: (13 / 16) * 1 * 1rem;
+     }
+   }
+   .hud-main-x2donate {
+     align-items: center;
+     background: linear-gradient(
+       90deg,
+       rgba(119, 55, 255, 0) 0%,
+       #7737ff 100%
+     );
+     border-radius: (3 / 16) * 1 * 1rem;
+     display: flex;
+     gap: 7px;
+     height: (36 / 16) * 1 * 1rem;
+     justify-content: flex-end;
+     padding-right: (8 / 16) * 1 * 1rem;
+     position: absolute;
+     top: (100 / 16) * 1 * 1rem;
+     width: (146 / 16) * 1 * 1rem;
+     svg {
+       height: (36 / 16) * 1 * 1rem;
+       width: (58 / 16) * 1 * 1rem;
+     }
+     span {
+       color: @color0;
+       font-family: Gilroy;
+       font-size: (14 / 16) * 1 * 1rem;
+       font-style: normal;
+       font-weight: 800;
+       line-height: normal;
+       text-shadow: 0px 1px (14 / 16) * 1 * 1rem rgba(255, 255, 255, 0.7);
+       text-transform: uppercase;
+     }
+   }
+   .hud-main-weapon {
+     align-items: center;
+     background: linear-gradient(
+       268deg,
+       rgba(0, 0, 0, 0.7) 1.5%,
+       rgba(0, 0, 0, 0) 97.69%
+     );
+     border-radius: 0px (6 / 16) * 1 * 1rem (6 / 16) * 1 * 1rem 0px;
+     display: flex;
+     gap: (10 / 16) * 1 * 1rem;
+     height: (60 / 16) * 1 * 1rem;
+     justify-content: flex-end;
+     padding-right: (8 / 16) * 1 * 1rem;
+     position: absolute;
+     top: (264 / 16) * 1 * 1rem;
+     width: (195 / 16) * 1 * 1rem;
+   }
+   .hud-main-weapon-ammos {
+     align-items: center;
+     background: rgba(0, 0, 0, 0.3);
+     border-radius: (4 / 16) * 1 * 1rem;
+     display: flex;
+     gap: 3px;
+     height: (44 / 16) * 1 * 1rem;
+     justify-content: center;
+     width: (64 / 16) * 1 * 1rem;
+     span {
+       &:nth-child(1) {
+         color: @color0;
+         font-family: Gilroy;
+         font-size: (15 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 600;
+         line-height: normal;
+       }
+       &:nth-child(2) {
+         color: rgba(255, 255, 255, 0.35);
+         font-family: Gilroy;
+         font-size: (13 / 16) * 1 * 1rem;
+         font-style: normal;
+         font-weight: 600;
+         line-height: normal;
+       }
+     }
+   }
+ }

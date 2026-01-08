@@ -1,0 +1,198 @@
+/* Красивые стили для разноцветной консоли RageMP */
+
+/* Основные стили консоли */
+.console-container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ffffff;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Стили для временных меток - желтые/оранжевые */
+.console-time {
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 3px rgba(255, 215, 0, 0.5);
+}
+
+/* Стили для успешных сообщений - зеленые */
+.console-success {
+    color: #00ff41;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+    background: linear-gradient(90deg, rgba(0, 255, 65, 0.1) 0%, transparent 100%);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Стили для ошибок - красные */
+.console-error {
+    color: #ff4444;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 68, 68, 0.4);
+    background: linear-gradient(90deg, rgba(255, 68, 68, 0.1) 0%, transparent 100%);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Стили для предупреждений - желтые/оранжевые */
+.console-warning {
+    color: #ffaa00;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.4);
+    background: linear-gradient(90deg, rgba(255, 170, 0, 0.1) 0%, transparent 100%);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Стили для информации - голубые */
+.console-info {
+    color: #00aaff;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 170, 255, 0.3);
+    background: linear-gradient(90deg, rgba(0, 170, 255, 0.1) 0%, transparent 100%);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Стили для отладки - фиолетовые */
+.console-debug {
+    color: #aa55ff;
+    font-weight: normal;
+    text-shadow: 0 0 3px rgba(170, 85, 255, 0.3);
+    opacity: 0.8;
+}
+
+/* Стили для подробных сообщений - синие */
+.console-verbose {
+    color: #5588ff;
+    font-weight: normal;
+    text-shadow: 0 0 3px rgba(85, 136, 255, 0.3);
+    opacity: 0.7;
+}
+
+/* Стили для обычных сообщений */
+.console-default {
+    color: #cccccc;
+    font-weight: normal;
+}
+
+/* Стили для текста сообщений */
+.console-message {
+    color: #e0e0e0;
+    margin-left: 8px;
+}
+
+/* Анимация появления новых сообщений */
+.console-line {
+    animation: fadeInSlide 0.3s ease-out;
+    margin: 2px 0;
+    padding: 3px 0;
+    border-left: 3px solid transparent;
+    padding-left: 8px;
+    transition: all 0.2s ease;
+}
+
+.console-line:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: #ffd700;
+}
+
+/* Анимация появления */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Специальные стили для разных типов сообщений */
+.console-line.success {
+    border-left-color: #00ff41;
+}
+
+.console-line.error {
+    border-left-color: #ff4444;
+}
+
+.console-line.warning {
+    border-left-color: #ffaa00;
+}
+
+.console-line.info {
+    border-left-color: #00aaff;
+}
+
+.console-line.debug {
+    border-left-color: #aa55ff;
+}
+
+.console-line.verbose {
+    border-left-color: #5588ff;
+}
+
+/* Стили для заголовков разделов */
+.console-header {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: underline;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    margin: 10px 0;
+    padding: 8px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 215, 0, 0.1) 50%, transparent 100%);
+    border-radius: 5px;
+}
+
+/* Стили для разделителей */
+.console-separator {
+    color: #666;
+    text-align: center;
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+/* Прокрутка */
+.console-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.console-container::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+.console-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffd700 0%, #ffaa00 100%);
+    border-radius: 4px;
+}
+
+.console-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffee44 0%, #ffcc22 100%);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .console-container {
+        font-size: 12px;
+        padding: 10px;
+        margin: 5px;
+    }
+    
+    .console-header {
+        font-size: 14px;
+    }
+} 

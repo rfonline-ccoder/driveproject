@@ -1,0 +1,438 @@
+@font-face {
+  font-family: "DKallisto";
+  src: url("../fonts/d_kallisto.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("../fonts/Gilroy-Light.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.shop-container-box {
+  color: #ffffff;
+  font-family: "Quicksand", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 18px;
+  font-weight: 500;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background: #202021b0;
+}
+
+.shop {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    height: 100px;
+    align-items: center;
+    width: 100%;
+
+    .title {
+      font-size: 22px;
+      font-weight: 100;
+      margin-bottom: 20px;
+
+      h1 {
+        margin-bottom: 0px;
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        text-transform: uppercase;
+        font-family: "DKallisto", Arial, sans-serif;
+        span {
+          color: #ff7b00;
+        }
+      }
+
+      p {
+        font-family: "Gilroy", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        margin-top: 10px;
+      }
+    }
+
+    .exit {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      p {
+        font-family: "Gilroy";
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      .exit-img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 2px;
+        background: radial-gradient(
+          50% 50% at 50% 50%,
+          rgba(153, 153, 153, 0.0765) 0%,
+          rgba(255, 255, 255, 0.0795) 100%
+        );
+        border: 0.5px solid #ffffff26;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          border: 0.5px solid #ff8c2180;
+          background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 33, 0.5) 0%, rgba(255, 140, 33, 0.265) 100%);
+        }
+      }
+    }
+  }
+
+  .all-shop {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    gap: 20px;
+
+    .shop-menu-items {
+      display: flex;
+      justify-content: start;
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+
+      .item {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+
+        background: radial-gradient(
+          50% 50% at 50% 50%,
+          rgba(153, 153, 153, 0.0765) 0%,
+          rgba(255, 255, 255, 0.0795) 100%
+        );
+        width: 300px;
+        border-radius: 2px;
+        border: 0.5px solid #ffffff26;
+        cursor: pointer;
+
+        &.selected,
+        &:hover {
+          border: 0.5px solid #ff8c2180;
+          background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 33, 0.5) 0%, rgba(255, 140, 33, 0.265) 100%);
+
+          .item-image {
+            background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 33, 0.4) 0%, rgba(255, 140, 33, 0.212) 100%);
+            border: 0.5px solid #ff8c2166;
+          }
+        }
+
+        .item-image {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 30px;
+          height: 30px;
+          border-radius: 2px;
+          border: 0.5px;
+          background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(153, 153, 153, 0.0765) 0%,
+            rgba(255, 255, 255, 0.0795) 100%
+          );
+          border: 0.5px solid #ffffff26;
+
+          img {
+            width: 14px;
+            height: 18px;
+          }
+        }
+
+        h2 {
+          font-family: "Gilroy";
+          font-size: 14px;
+          font-weight: 400;
+          text-align: left;
+        }
+      }
+    }
+
+    .shop-items {
+      display: flex;
+      align-content: flex-start;
+      justify-content: start;
+      align-items: start;
+      flex-wrap: wrap;
+      gap: 15px;
+      width: 1200px;
+      max-height: 900px;
+      min-height: 900px;
+      overflow-y: scroll;
+
+      .item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 285px;
+        height: 285px;
+        border-radius: 2px;
+        opacity: 0px;
+        background: radial-gradient(50% 50% at 50% 50%, rgba(153, 153, 153, 0.051) 0%, rgba(255, 255, 255, 0.053) 100%);
+        border: 0.5px solid #ffffff26;
+
+        .item-image {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 254px;
+          height: 170px;
+          border-radius: 2px 0px 0px 0px;
+          border: 0.5px;
+          background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(153, 153, 153, 0.051) 0%,
+            rgba(255, 255, 255, 0.053) 100%
+          );
+          border: 0.5px solid #ffffff26;
+
+          img {
+            max-width: 65px;
+            max-height: 90px;
+          }
+        }
+
+        .item-description {
+          margin-top: 10px;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .item-details {
+            margin-left: 20px;
+            font-family: "Gilroy", Arial, sans-serif;
+            h2 {
+              font-size: 16px;
+              font-weight: 500;
+              color: #ffffff;
+              margin-bottom: 5px;
+            }
+            p {
+              font-size: 12px;
+              font-weight: 400;
+              color: #5d5e5e;
+            }
+          }
+
+          .item-price {
+            margin-right: 20px;
+            p {
+              font-family: "DKallisto", Arial, sans-serif;
+              font-size: 16px;
+              font-weight: 400;
+              color: #21ff46;
+            }
+          }
+        }
+
+        .item-button {
+          margin-top: 10px;
+          cursor: pointer;
+          font-family: "Gilroy", Arial, sans-serif;
+          background: radial-gradient(
+            50% 61.95% at 50% 50%,
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(170, 170, 170, 0.08) 100%
+          );
+          box-shadow: 0px 0px 50px 0px #ffffff1a inset;
+          border: none;
+          width: 254px;
+          height: Fixed 40px;
+          padding: 13px 20px;
+          border-radius: 5px;
+          color: #ffffff;
+          transition: 0.3s;
+
+          &:hover {
+            background: radial-gradient(50% 61.95% at 50% 50%, #ff7b00 0%, #db4900 100%);
+            box-shadow: 0px 0px 50px #ff8c21 inset;
+          }
+        }
+      }
+    }
+
+    .shopping-cart {
+      display: flex;
+      justify-content: space-between;
+      height: 100%;
+      min-width: 250px;
+      align-items: end;
+      flex-direction: column;
+      .cart-items {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+        height: 700px;
+        max-height: 700px;
+        overflow-y: scroll;
+
+        p {
+          width: 100%;
+          text-align: end;
+          margin-bottom: 5px;
+        }
+
+        .cart-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 276px;
+          height: 70px;
+          border-radius: 2px;
+          border: 0.5px;
+          background: radial-gradient(
+            50% 50% at 50% 50%,
+            rgba(153, 153, 153, 0.0765) 0%,
+            rgba(255, 255, 255, 0.0795) 100%
+          );
+          border: 0.5px solid #ffffff26;
+
+          .cart-img {
+            margin-left: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 2px;
+            border: 0.5px;
+            background: radial-gradient(
+              50% 50% at 50% 50%,
+              rgba(153, 153, 153, 0.0765) 0%,
+              rgba(255, 255, 255, 0.0795) 100%
+            );
+            border: 0.5px solid #ffffff26;
+            img {
+              max-width: 16px;
+              max-height: 22px;
+            }
+          }
+
+          h2 {
+            width: 160px;
+            height: 19px;
+            font-family: "Gilroy";
+            font-size: 16px;
+            font-weight: 400;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .item-remove-button {
+            margin-right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            background: radial-gradient(50% 61.95% at 50% 50%, #fa2d2d 0%, #952626 100%);
+            box-shadow: 0px 0px 20px 0px #fa2d2d inset;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+
+            &:hover {
+              box-shadow: 0px 0px 20px #380b0b inset;
+            }
+          }
+        }
+      }
+
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        flex-direction: column;
+        gap: 5px;
+        width: 276px;
+
+        hr {
+          width: 276px;
+          height: 1px;
+          background: #353536;
+        }
+
+        p {
+          font-family: "Gilroy";
+          font-size: 16px;
+          font-weight: 400;
+        }
+
+        h1 {
+          font-family: "DKallisto";
+          font-size: 18px;
+          font-weight: 400;
+          color: #21ff46;
+          margin-bottom: 10px;
+        }
+
+        .checkout-button {
+          width: 276px;
+          height: 50px;
+          padding: 15px 52px;
+          border-radius: 5px;
+          background: radial-gradient(50% 61.95% at 50% 50%, #ff7b00 0%, #db4900 100%);
+          box-shadow: 0px 0px 50px 0px #ff8c21 inset;
+          color: #ffffff;
+          transition: 0.3s;
+          cursor: pointer;
+          font-family: "Gilroy";
+          font-size: 16px;
+          border: none;
+
+          &:hover {
+            box-shadow: 0px 0px 20px #4b2c0f inset;
+          }
+        }
+      }
+    }
+  }
+
+  /* Stilizează bara de scroll */
+  ::-webkit-scrollbar {
+    width: 5px; /* Lățimea scrollbar-ului */
+  }
+
+  /* Stilizează thumb-ul (partea care se mișcă pe scroll) */
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff; /* Culoarea thumb-ului */
+    border-radius: 5px; /* Colțuri rotunjite */
+  }
+
+  /* Stilizează track-ul (fundalul scrollbar-ului) */
+  ::-webkit-scrollbar-track {
+    background: #ffffff1a; /* Culoare de fundal pentru scrollbar */
+    border-radius: 5px; /* Colțuri rotunjite */
+  }
+}

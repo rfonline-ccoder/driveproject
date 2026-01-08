@@ -1,0 +1,94 @@
+import React from "react";
+
+type Props = {
+	selectLine: (line: number) => void;
+};
+
+export function PathSelector({ selectLine }: Props) {
+	return (
+		<div className="plot-selection">
+			<div className="plot plot-1">
+				<div className="top">
+					<div className="title">
+						<h5>The storyline</h5>
+						<h1>SLIPPERY SLOPE</h1>
+					</div>
+					<div className="text">
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+							eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+							enim ad minim veniam, quis nostrud exercitation ullamco laboris
+							nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+							reprehenderit in voluptate velit esse cillum dolore eu fugiat
+							nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+							sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</div>
+				</div>
+				<div className="controls">
+					{/* biome-ignore lint/a11y/useButtonType: <explanation> */}
+					<button className="button" onClick={() => selectLine(0)}>
+						Select
+					</button>
+				</div>
+			</div>
+			<div className="plot plot-2">
+				<div className="top">
+					<div className="title">
+						<h5>The storyline</h5>
+						<h1>AMERICAN DREAM</h1>
+					</div>
+					<div className="text">
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+							eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+							enim ad minim veniam, quis nostrud exercitation ullamco laboris
+							nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+							reprehenderit in voluptate velit esse cillum dolore eu fugiat
+							nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+							sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</div>
+				</div>
+				<div className="controls">
+					{/* biome-ignore lint/a11y/useButtonType: <explanation> */}
+					<button className="button" onClick={() => selectLine(1)}>
+						Select
+					</button>
+				</div>
+			</div>
+			<div className="plot plot-3">
+				<div className="top">
+					<div className="title">
+						<h5>The storyline</h5>
+						<h1>YOU CAN'T FORBID LIVING BEAUTIFULLY</h1>
+					</div>
+					<div className="text">
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+							eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+							enim ad minim veniam, quis nostrud exercitation ullamco laboris
+							nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+							reprehenderit in voluptate velit esse cillum dolore eu fugiat
+							nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+							sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+						<p className="attention">
+							<span className="title">Attention!</span>
+							<span className="content">
+								This storyline is for advanced users only. In this selection,
+								you will not have any story tasks!
+							</span>
+						</p>
+					</div>
+				</div>
+				<div className="controls">
+					{/* biome-ignore lint/a11y/useButtonType: <explanation> */}
+					<button className="button" onClick={() => selectLine(2)}>
+						Select
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}

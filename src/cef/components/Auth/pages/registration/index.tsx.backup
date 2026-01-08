@@ -1,0 +1,269 @@
+// biome-ignore lint/style/useImportType: <explanation>
+import React from "react";
+import { useState } from "react";
+import corner from "../../img/corner.png";
+import registrationImg from "../../img/registration.png";
+import logo1 from "../../img/logo-1.png";
+import loginImg from "../../img/Login.png";
+import emailImg from "../../img/Email.png";
+import keyImg from "../../img/Key.png";
+import showImg from "../../img/show.png";
+import noshowImg from "../../img/noshow.png";
+import { CustomEvent } from "../../../../modules/custom.event";
+import { CEF } from "../../../../modules/CEF";
+
+type Props = {
+	toggleVisibility: (tabId: number) => void;
+};
+
+type InputState = {
+	value: string;
+	isMaxLength: boolean;
+};
+
+type InputStates = {
+	registerUsername?: InputState;
+	registerEmail?: InputState;
+	registerPassword?: InputState;
+};
+
+export function Registration({ toggleVisibility }: Props) {
+	const [showPassword, setShowPassword] = useState(false);
+	const togglePasswordVisibility = () => {
+		setShowPassword((prevState) => !prevState);
+	};
+	const [showRepeatPassword, setRepeatShowPassword] = useState(false);
+	const toggleRepeatPasswordVisibility = () => {
+		setRepeatShowPassword((prevState) => !prevState);
+	};
+
+	//   All form DATA
+	const [registerUsername, setRegisterUsername] = useState("");
+	const [registerEmail, setRegisterEmail] = useState("");
+	const [registerPassword, setRegisterPassword] = useState("");
+	const [registerRepeatPassword, setRegisterRepeatPassword] = useState("");
+	const [disableButton, setdisableButton] = useState(false);
+	const [errorMessage, setErrorMessage] = useState("");
+
+	// REGISTER BUTTON FUNCTION
+
+	const handleRegisterClick = async () => {
+		setdisableButton(true);
+		await CustomEvent.callServer(
+			"server:user:account:register",
+			registerUsername,
+			registerPassword,
+			registerEmail,
+		)
+			.then((res: { status: boolean; text: string }) => {
+				console.log(res);
+				if (!res.status) {
+					setErrorMessage(res.text);
+					setdisableButton(false);
+				} else {
+					toggleVisibility(4);
+					CEF.gui.saveLogin(registerUsername);
+				}
+			})
+			.catch((err) => {
+				console.error(err);
+				setErrorMessage("A apărut o eroare la înregistrare");
+				setdisableButton(false);
+			});
+	};
+
+	const maxChar = 30;
+	const [inputStates, setInputStates] = useState<InputStates>({});
+
+	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const { name, value } = e.target;
+		if (name === "registerUsername") {
+			setRegisterUsername(value);
+		} else if (name === "registerEmail") {
+			setRegisterEmail(value);
+		} else if (name === "registerPassword") {
+			setRegisterPassword(value);
+		} else if (name === "registerRepeatPassword") {
+			setRegisterRepeatPassword(value);
+		}
+
+		setInputStates((prevState) => ({
+			...prevState,
+			[name]: {
+				value: value,
+				isMaxLength: value.length >= maxChar,
+			},
+		}));
+
+		if (name === "registerPassword") {
+			setRegisterPassword(value);
+		} else if (name === "registerRepeatPassword") {
+			setRegisterRepeatPassword(value);
+		}
+	};
+
+	const isFormValid =
+		registerUsername.trim() &&
+		registerEmail.trim() &&
+		registerPassword.trim() &&
+		registerRepeatPassword.trim() &&
+		registerPassword === registerRepeatPassword;
+
+	return (
+		<div className="stage">
+			<div className="page-container">
+				<div className="corners">
+					{/* biome-ignore lint/a11y/useAltText: <explanation> */}
+					<img className="corner-top-right" src={corner} />
+				</div>
+				<img className="logo" src={logo1} alt="" />
+				<h1 className="title">Înregistrare</h1>
+				<p className="description">
+				Pentru a trece la pasul următor, va trebui să creați un cont.
+				</p>
+				{errorMessage && (
+					<div
+						style={{ color: "red", marginBottom: "15px", textAlign: "center" }}
+					>
+						{errorMessage}
+					</div>
+				)}
+				<div className="input-box login">
+					<img src={loginImg} alt="" />
+					<div className="input">
+						<input
+							type="text"
+							id="register-username"
+							name="registerUsername"
+							placeholder="Login"
+							maxLength={maxChar}
+							onChange={handleInputChange}
+						/>
+						{inputStates.registerUsername?.isMaxLength ? (
+							// biome-ignore lint/a11y/noLabelWithoutControl: <explanation>
+							<label style={{ color: "red" }}>
+								Ai atins limita maxima de caractere!
+							</label>
+						) : (
+							<label htmlFor="register-username">Introduceți numele de utilizator</label>
+						)}
+					</div>
+				</div>
+				<div className="input-box">
+					<img src={emailImg} alt="" />
+					<div className="input">
+						<input
+							type="email"
+							id="register-email"
+							name="registerEmail"
+							placeholder="Email"
+							maxLength={maxChar}
+							onChange={handleInputChange}
+						/>
+						{inputStates.registerEmail?.isMaxLength ? (
+							// biome-ignore lint/a11y/noLabelWithoutControl: <explanation>
+							<label style={{ color: "red" }}>
+								Ai atins limita maxima de caractere!
+							</label>
+						) : (
+							<label htmlFor="register-email">Introduceți adresa de email</label>
+						)}
+					</div>
+				</div>
+				<div className="input-box">
+					<img src={keyImg} alt="" />
+					<div className="input">
+						<input
+							type={showPassword ? "text" : "password"}
+							id="register-password"
+							name="registerPassword"
+							placeholder="Password"
+							maxLength={maxChar}
+							onChange={handleInputChange}
+						/>
+						{inputStates.registerPassword?.isMaxLength ? (
+							<label style={{ color: "red" }} htmlFor="register-password">
+								Ai atins limita maxima de caractere!
+							</label>
+						) : (
+							<label htmlFor="register-password">Introduceți parola</label>
+						)}
+					</div>
+					{/* biome-ignore lint/a11y/useKeyWithClickEvents: <explanation> */}
+					<img
+						src={!showPassword ? showImg : noshowImg}
+						alt="Toggle password visibility"
+						onClick={togglePasswordVisibility}
+						style={{ cursor: "pointer" }}
+					/>
+				</div>
+
+				<div className="input-box">
+					<img src={keyImg} alt="" />
+					<div className="input">
+						<input
+							type={showRepeatPassword ? "text" : "password"}
+							id="register-repeat-password"
+							name="registerRepeatPassword"
+							placeholder="Password"
+							maxLength={maxChar}
+							onChange={handleInputChange}
+						/>
+						{registerRepeatPassword &&
+						registerPassword === registerRepeatPassword ? (
+							<label
+								style={{ color: "green" }}
+								htmlFor="register-repeat-password"
+							>
+								Parolele se potrivesc!
+							</label>
+						) : registerRepeatPassword &&
+							registerPassword !== registerRepeatPassword ? (
+							<label
+								style={{ color: "red" }}
+								htmlFor="register-repeat-password"
+							>
+								Parolele nu se potrivesc!
+							</label>
+						) : (
+							<label htmlFor="register-repeat-password">
+								Repetați parola
+							</label>
+						)}
+					</div>
+					{/* biome-ignore lint/a11y/useKeyWithClickEvents: <explanation> */}
+					<img
+						src={!showRepeatPassword ? showImg : noshowImg}
+						alt="Toggle password visibility"
+						onClick={toggleRepeatPasswordVisibility}
+						style={{ cursor: "pointer" }}
+					/>
+				</div>
+				<button
+					style={{
+						backgroundColor: disableButton ? "#ccc" : "#007BFF",
+						cursor: disableButton ? "not-allowed" : "pointer",
+					}}
+					className="button"
+					type="button"
+					onClick={handleRegisterClick}
+					disabled={!isFormValid || disableButton}
+				>
+					Înregistrează-te
+				</button>
+				<p style={{ marginTop: "25px" }}>
+				Dacă aveți deja un cont, vă puteți{" "}
+					{/* biome-ignore lint/a11y/useKeyWithClickEvents: <explanation> */}
+					<i onClick={() => toggleVisibility(2)} className="login-page-button">
+					autentifica
+					</i>{" "}
+				</p>
+				<img className="registration-img" src={registrationImg} alt="" />
+				<div className="corners">
+					{/* biome-ignore lint/a11y/useAltText: <explanation> */}
+					<img className="corner-bottom-left" src={corner} />
+				</div>
+			</div>
+		</div>
+	);
+}
