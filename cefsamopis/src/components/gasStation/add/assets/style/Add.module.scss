@@ -1,0 +1,214 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(16px, );
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: pxToRem(13px, );
+
+    &-title {
+      color: #FFF;
+      font-family: "DIN Pro";
+      font-size: pxToRem(24px, );
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+    }
+
+    &-description {
+      width: pxToRem(271px, );
+
+      color: rgba(255, 255, 255, 0.35);
+      font-family: "DIN Pro";
+      font-size: pxToRem(18px, );
+      font-style: normal;
+      font-weight: 100;
+      line-height: normal;
+    }
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .box {
+      cursor: pointer;
+
+      width: pxToRem(320px, );
+      height: pxToRem(145px, );
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      padding: pxToRem(17px, ) pxToRem(10px, );
+
+      border-radius: pxToRem(5px, );
+      background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(255, 255, 255, 0.08) 13.27%, rgba(255, 255, 255, 0.00) 100%);
+
+      &-visual {
+        display: flex;
+        align-items: center;
+        gap: pxToRem(21px, );
+
+        &-image {
+          width: pxToRem(117px, );
+          height: pxToRem(70px, );
+
+          border-radius: pxToRem(7px, );
+          background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(255, 255, 255, 0.08) 13.27%, rgba(255, 255, 255, 0.00) 100%);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          pointer-events: none;
+
+          &-canister {
+            width: pxToRem(73.001px, );
+            height: pxToRem(65.936px, );
+          }
+
+          &-repairKit {
+            width: pxToRem(46px, );
+            height: pxToRem(48px, );
+          }
+
+          &-battery {
+            width: pxToRem(70px, );
+            height: pxToRem(52px, );
+          }
+        }
+
+        &-info {
+          display: flex;
+          flex-direction: column;
+          gap: pxToRem(4px, );
+
+          &-title {
+            color: #FFF;
+            font-family: "DIN Pro";
+            font-size: pxToRem(16px, );
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+          }
+
+          &-description {
+            color: rgba(255, 255, 255, 0.51);
+            font-family: "DIN Pro";
+            font-size: pxToRem(14px, );
+            font-style: normal;
+            font-weight: 300;
+            line-height: normal;
+          }
+
+          &-price {
+            &-number {
+              color: #87DC52;
+              font-family: "DIN Pro";
+              font-size: pxToRem(18px, );
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+
+            &-text {
+              color: rgba(255, 255, 255, 0.50);
+              font-family: "DIN Pro";
+              font-size: pxToRem(18px, );
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+          }
+        }
+      }
+
+      &-controller {
+        .button {
+          cursor: pointer;
+
+          width: 100%;
+          height: pxToRem(34px, );
+
+          border-radius: pxToRem(4px, );
+          background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(255, 255, 255, 0.10) 13.27%, rgba(255, 255, 255, 0.00) 100%);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          color: #FFF;
+          text-shadow: 0px 0px (pxToRem(30px, )) rgba(0, 0, 0, 0.40);
+          font-family: "DIN Pro";
+          font-size: pxToRem(14px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: pxToRem(30px, );
+        }
+
+        .controller {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          .action {
+            width: pxToRem(110px, );
+            height: pxToRem(34px, );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: pxToRem(4px, );
+            background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(255, 255, 255, 0.10) 13.27%, rgba(255, 255, 255, 0.00) 100%);
+
+            color: #FFF;
+            text-shadow: 0px 0px (pxToRem(30px, )) rgba(0, 0, 0, 0.40);
+            font-family: "DIN Pro";
+            font-size: pxToRem(14px, );
+            font-style: normal;
+            font-weight: 400;
+            line-height: pxToRem(30px, );
+          }
+
+          .count {
+            width: pxToRem(63px, );
+            height: pxToRem(34px, );
+
+            border-radius: pxToRem(4px, );
+            background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(255, 255, 255, 0.10) 13.27%, rgba(255, 255, 255, 0.00) 100%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #FFF;
+            text-shadow: 0px 0px (pxToRem(30px, )) rgba(0, 0, 0, 0.40);
+            font-family: "DIN Pro";
+            font-size: pxToRem(14px, );
+            font-style: normal;
+            font-weight: 400;
+            line-height: pxToRem(30px, );
+          }
+        }
+      }
+    }
+
+    .box-selected {
+      background: radial-gradient(97.79% 97.79% at 50% 50%, rgba(69, 178, 239, 0.25) 13.27%, rgba(69, 178, 239, 0.00) 100%);
+    }
+  }
+}

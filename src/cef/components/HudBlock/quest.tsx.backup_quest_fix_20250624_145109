@@ -1,0 +1,296 @@
+import "./style.less";
+import "./quest.less";
+import React, { Component } from "react";
+const svgs = Object.fromEntries(
+	Object.entries(import.meta.glob("./images/svg/*.svg", { eager: true })).map(
+		([key, value]) => {
+			const name = key.match(/\/([^/]+)\.svg$/)[1];
+			return [name, value.default];
+		},
+	),
+);
+import { QUESTS_DATA } from "../../../shared/quests";
+import { CustomEvent } from "../../modules/custom.event";
+import { StorageAlertData } from "../../../shared/alertsSettings";
+import { alertsEnable } from "../App";
+import { QuestDto, QuestStepDto } from "../../../shared/advancedQuests/dtos";
+import Target from "./images/svg/Target";
+import FlagQuest from "./images/svg/FlagQuest";
+import { LangString } from "../../modules/lang";
+
+export class HudQuestClass extends Component<
+	{
+		alertsData: StorageAlertData;
+	},
+	{
+		data?: [number, [boolean, number][], boolean];
+		advancedQuests: QuestDto[];
+		inpubg?: boolean;
+		display: boolean;
+	}
+> {
+	constructor(props: any) {
+		super(props);
+
+		this.state = {
+			display: true,
+			advancedQuests: [],
+		};
+
+		CustomEvent.register("quest:data", (data: string) => {
+			this.setState({ data: JSON.parse(data) });
+		});
+
+		CustomEvent.register("advancedQuests::updateQuest", (data: QuestDto) => {
+			const quest = this.state.advancedQuests.find(
+				(quest) => quest.questName === data.questName,
+			);
+			if (quest) {
+				quest.steps = data.steps;
+			} else {
+				this.state.advancedQuests.push(data);
+			}
+
+			this.setState({ advancedQuests: this.state.advancedQuests });
+		});
+
+		CustomEvent.register("advancedQuests::deleteQuest", (questName: string) => {
+			const questIdx = this.state.advancedQuests.findIndex(
+				(quest) => quest.questName === questName,
+			);
+			if (questIdx === -1) {
+				return;
+			}
+
+			this.state.advancedQuests.splice(questIdx, 1);
+			this.setState({
+				advancedQuests: this.state.advancedQuests,
+			});
+		});
+
+		CustomEvent.register("hud:pubg", () => {
+			this.setState({ inpubg: true });
+		});
+		CustomEvent.register("hud:pubghide", () => {
+			this.setState({ inpubg: false });
+		});
+		// CustomEvent.register('alerts:enable', (data: StorageAlertData) => {
+		//     this.setState({display: !!data.questLines});
+		// })
+	}
+	get questData() {
+		if (!this.state.data) return null;
+		return QUESTS_DATA.find((q) => q.id === this.state.data[0]);
+	}
+
+	// Функция для получения переведенного названия квеста
+	getQuestName(): string {
+		if (!this.questData) return "";
+		// Если name пустая или содержит только пробелы, пытаемся найти ключ по ID квеста
+		if (!this.questData.name || this.questData.name.trim() === "") {
+			// Создаем ключ локализации по ID квеста
+			const questId = this.questData.id;
+			switch(questId) {
+				case 1: return LangString("quests.7417593e4781b7d3aad44b3da8b7fbbf" as any);
+				case 2: return LangString("quests.775b53f8a4f314b2fd2f0065294be06c" as any);
+				case 3: return LangString("quests.368404c3833f51f23c4a6459e350e1ed" as any);
+				case 4: return LangString("quests.b7fd6ea8c08b1a48e5649afbeadce5d2" as any);
+				case 5: return LangString("quests.b0a57ff6fb5ae8940a910f690b7075e9" as any);
+				case 7: return LangString("quests.a5302b4a82c8aa53449609bcac427682" as any);
+				case 8: return LangString("quests.3326a16bf4c8bfb51ef422c3fdda5674" as any);
+				default: return `Квест ${questId}`;
+			}
+		}
+		return this.questData.name;
+	}
+
+	// Функция для получения переведенного названия задачи
+	getTaskName(task: any, taskIndex: number): string {
+		if (!task.nameTask || task.nameTask.trim() === "") {
+			// Пытаемся найти ключ локализации по квесту и индексу задачи
+			const questId = this.questData?.id;
+			if (questId === 1) {
+				switch(taskIndex) {
+					case 0: return LangString("quests.c43ebcdb66faeaef32f9df57a0866c5d" as any);
+					case 1: return LangString("quests.ef0ea73e441ec8e015cead25f8e4676a" as any);
+					case 2: return LangString("quests.df5ad4d55fc8a7754328950f16242197" as any);
+				}
+			} else if (questId === 2) {
+				switch(taskIndex) {
+					case 0: return LangString("quests.8ac41534c9299686c6ab38ecb985373a" as any);
+					case 1: return LangString("quests.06a5c3623b7d6bbbe3f6b6953f4752b7" as any);
+				}
+			}
+			return `Задача ${taskIndex + 1}`;
+		}
+		return task.nameTask;
+	}
+
+	// Функция для получения переведенного описания задачи
+	getTaskDesc(task: any, taskIndex: number): string {
+		if (!task.descTask || task.descTask.trim() === "") {
+			// Пытаемся найти ключ локализации по квесту и индексу задачи
+			const questId = this.questData?.id;
+			if (questId === 1) {
+				switch(taskIndex) {
+					case 0: return LangString("quests.0d6494b7489a56d7b2624659d31810f0" as any);
+					case 1: return LangString("quests.b8defa0a8a7c56f87a272beebb4b480a" as any);
+					case 2: return LangString("quests.7cf4723ea1656bb2fe322ef14f239720" as any);
+				}
+			} else if (questId === 2) {
+				switch(taskIndex) {
+					case 0: return LangString("quests.611dbfcffdf24540e29df51384ff21be" as any);
+					case 1: return LangString("quests.b6d8df9ff0c30b1cb03e8ef7c45a502d" as any);
+				}
+			}
+			return "";
+		}
+		return task.descTask;
+	}
+	get firstUnfinishedTask() {
+		return this.state.data[1].findIndex((q) => !q[0]);
+	}
+
+	getStepsToRender(quest: QuestDto): QuestStepDto[] {
+		const steps: QuestStepDto[] = [];
+
+		for (let step of quest.steps) {
+			if (step.completed && step.notShowIfCompleted) {
+				continue;
+			}
+
+			steps.push(step);
+
+			if (!step.completed) {
+				break;
+			}
+		}
+
+		return steps;
+	}
+
+	render() {
+		if (this.state.inpubg) return <></>;
+		if (!!this.props.alertsData.questLines) return <></>;
+		return (
+			<>
+				{this.questData && (
+					<div className="hud-quest">
+						<div className="hud-quest-header">
+							<FlagQuest />
+							<span>{this.getQuestName()}</span>
+						</div>
+						<div className="hud-quest-list">
+							{this.questData.tasks.map((task, taskid) => {
+								// if (!this.state.data[1][taskid]) return <></>;
+								return (
+									<div key={taskid} className="hud-quest-list-box">
+										<div className="hud-quest-list-box-text">
+											<span
+												className={
+													"hud-quest-list-box-text-name " +
+													(this.state.data[1][taskid][0]
+														? "hud-quest-list-box-text-name-done"
+														: null)
+												}
+											>
+												{this.getTaskName(task, taskid)}
+											</span>
+											{this.firstUnfinishedTask === taskid && task.descTask ? (
+												<span className="hud-quest-list-box-text-desc">
+													{this.getTaskDesc(task, taskid)}
+												</span>
+											) : null}
+										</div>
+										<div
+											className={
+												"hud-quest-list-box-target " +
+												(this.state.data[1][taskid][0]
+													? "hud-quest-list-box-target-done"
+													: null)
+											}
+										>
+											<Target />
+										</div>
+									</div>
+								);
+							})}
+						</div>
+					</div>
+				)}
+				{/* { this.questData &&
+                <div className="hud-quest-line-wrapper">
+                    <div className="title-row">
+                        <p className="p-title">{this.getQuestName()}</p>
+                        <div className="icon-wrap">
+                            <img src={svgs['target']} width="24" height="24"/>
+                        </div>
+                    </div>
+                    <div className="hud-quest-line-wrap">
+                        {this.questData.tasks.map((task, taskid) => {
+                            // if (!this.state.data[1][taskid]) return <></>;
+                            return <div
+                                className={"hud-quest-line-item " + (this.state.data[1][taskid][0] ? 'done' : 'not-executed')}>
+                                <div className="hud-quest-line-row">
+                                    <p className="p-title">{this.getTaskName(task, taskid)}</p>
+                                    <div className="icon-wrap">
+                                        <img src={svgs['target']} width="24" height="24"/>
+                                    </div>
+                                </div>
+                                {this.firstUnfinishedTask === taskid && task.descTask ? <div className="hud-quest-line-row">
+                                    <div className="hint-text">
+                                        <p>{this.getTaskDesc(task, taskid)}</p>
+                                    </div>
+                                    <div className="icon-wrap"></div>
+                                </div> : <></>}
+                            </div>
+                        })}
+
+                    </div>
+                </div>
+            } */}
+
+				{this.state.advancedQuests &&
+					this.state.advancedQuests.map((quest) => {
+						return (
+							<div className="hud-quest-line-wrapper">
+								<div className="title-row">
+									<p className="p-title">{quest.questName}</p>
+									<div className="icon-wrap">
+										<img src={svgs["target"]} width="24" height="24" />
+									</div>
+								</div>
+
+								<div className="hud-quest-line-wrap">
+									{this.getStepsToRender(quest).map((step) => {
+										return (
+											<div
+												className={
+													"hud-quest-line-item " +
+													(step.completed ? "done" : "not-executed")
+												}
+											>
+												<div className="hud-quest-line-row">
+													<p className="p-title">{step.name}</p>
+
+													{!step.completed &&
+														step.count != null &&
+														step.countGoal != null && (
+															<div className="hud-quest-count-wrap">
+																<p>
+																	{step.count} / {step.countGoal}
+																</p>
+															</div>
+														)}
+												</div>
+											</div>
+										);
+									})}
+								</div>
+							</div>
+						);
+					})}
+			</>
+		);
+	}
+}

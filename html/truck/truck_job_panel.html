@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прокат Грузовиков</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rp: {
+                            bg: '#0f172a',
+                            panel: 'rgba(30, 41, 59, 0.7)',
+                            border: 'rgba(56, 189, 248, 0.2)',
+                            primary: '#3b82f6',
+                            accent: '#60a5fa',
+                            danger: '#ef4444',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.1) 0px, transparent 50%);
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+            user-select: none;
+        }
+        
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(71, 85, 105, 0.4);
+        }
+
+        .btn-hover-effecting {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-hover-effecting:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .truck-item {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .truck-item:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.1);
+            transform: translateX(5px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+    </style>
+</head>
+<body class="text-white font-sans">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-600/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-4xl mx-auto">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center gap-3 mb-3">
+                <div class="bg-amber-600/20 p-3 rounded-xl border border-amber-500/30">
+                    <i data-lucide="truck" class="w-8 h-8 text-amber-400"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-white">ПРОКАТ ГРУЗОВИКОВ</h1>
+                    <p class="text-slate-400 text-sm mt-1">Выберите грузовик для перевозки грузов</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trucks List - Вертикальный список -->
+        <div class="space-y-4">
+            
+            <!-- Truck 1 -->
+            <div class="glass-panel rounded-2xl overflow-hidden truck-item">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 h-48 md:h-auto relative">
+                        <img src="https://images.unsplash.com/photo-1563720223484-21c6c2d3c487?q=80&w=1000&auto=format&fit=crop" 
+                             alt="MACK Truck" 
+                             class="w-full h-full object-cover opacity-90">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">ПОПУЛЯРНЫЙ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-3/4 p-6">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between h-full">
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <h3 class="text-2xl font-bold text-white">MACK Anthem</h3>
+                                    <span class="text-slate-400 text-sm bg-slate-800/50 px-3 py-1 rounded-full">Дальнобойный тягач</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="box" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Грузоподъёмность</p>
+                                            <p class="text-white font-semibold">18 тонн</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="fuel" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Расход топлива</p>
+                                            <p class="text-white font-semibold">28 л/100км</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="shield" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Требуется права</p>
+                                            <p class="text-blue-300 font-semibold">C + E</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-slate-300 text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 inline mr-1 text-amber-400"></i>
+                                    Мощный американский тягач для междугородных перевозок
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 md:mt-0 md:ml-6 flex flex-col items-end justify-between">
+                                <div class="price-tag rounded-xl p-4 text-center mb-4">
+                                    <div class="text-2xl font-bold text-amber-400">12,500 ₽/час</div>
+                                    <div class="text-slate-400 text-sm">залог: 250,000 ₽</div>
+                                </div>
+                                <button class="btn-hover-effecting px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold border border-amber-500/50 hover:from-amber-500 hover:to-orange-500 transition-all">
+                                    АРЕНДОВАТЬ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Truck 2 -->
+            <div class="glass-panel rounded-2xl overflow-hidden truck-item">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 h-48 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1595272564762-99f5f2e7fbf0?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Volvo Truck" 
+                             class="w-full h-full object-cover opacity-90">
+                    </div>
+                    
+                    <div class="md:w-3/4 p-6">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between h-full">
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <h3 class="text-2xl font-bold text-white">Volvo FH16</h3>
+                                    <span class="text-slate-400 text-sm bg-slate-800/50 px-3 py-1 rounded-full">Премиум тягач</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="box" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Грузоподъёмность</p>
+                                            <p class="text-white font-semibold">20 тонн</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Мощность</p>
+                                            <p class="text-white font-semibold">750 л.с.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="cpu" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Оснащение</p>
+                                            <p class="text-white font-semibold">Полный пакет</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-slate-300 text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 inline mr-1 text-amber-400"></i>
+                                    Шведский премиум-тягач с максимальным комфортом для дальних рейсов
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 md:mt-0 md:ml-6 flex flex-col items-end justify-between">
+                                <div class="price-tag rounded-xl p-4 text-center mb-4">
+                                    <div class="text-2xl font-bold text-amber-400">15,800 ₽/час</div>
+                                    <div class="text-slate-400 text-sm">залог: 320,000 ₽</div>
+                                </div>
+                                <button class="btn-hover-effecting px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold border border-amber-500/50 hover:from-amber-500 hover:to-orange-500 transition-all">
+                                    АРЕНДОВАТЬ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Truck 3 -->
+            <div class="glass-panel rounded-2xl overflow-hidden truck-item">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 h-48 md:h-auto relative">
+                        <img src="https://images.unsplash.com/photo-1581235720843-1e4a63d8c7b9?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Scania Truck" 
+                             class="w-full h-full object-cover opacity-90">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-500/30">ЭКОНОМ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-3/4 p-6">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between h-full">
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <h3 class="text-2xl font-bold text-white">Scania R500</h3>
+                                    <span class="text-slate-400 text-sm bg-slate-800/50 px-3 py-1 rounded-full">Бюджетный вариант</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="box" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Грузоподъёмность</p>
+                                            <p class="text-white font-semibold">15 тонн</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="fuel" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Расход топлива</p>
+                                            <p class="text-white font-semibold">24 л/100км</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="settings" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Состояние</p>
+                                            <p class="text-green-400 font-semibold">Хорошее</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-slate-300 text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 inline mr-1 text-amber-400"></i>
+                                    Надёжный шведский тягач для начинающих дальнобойщиков
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 md:mt-0 md:ml-6 flex flex-col items-end justify-between">
+                                <div class="price-tag rounded-xl p-4 text-center mb-4">
+                                    <div class="text-2xl font-bold text-amber-400">9,200 ₽/час</div>
+                                    <div class="text-slate-400 text-sm">залог: 180,000 ₽</div>
+                                </div>
+                                <button class="btn-hover-effecting px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold border border-amber-500/50 hover:from-amber-500 hover:to-orange-500 transition-all">
+                                    АРЕНДОВАТЬ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Truck 4 -->
+            <div class="glass-panel rounded-2xl overflow-hidden truck-item">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 h-48 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Dump Truck" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="md:w-3/4 p-6">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between h-full">
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <h3 class="text-2xl font-bold text-white">CAT 740</h3>
+                                    <span class="text-slate-400 text-sm bg-slate-800/50 px-3 py-1 rounded-full">Самосвал</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="package" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Объём кузова</p>
+                                            <p class="text-white font-semibold">40 м³</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="mountain" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Назначение</p>
+                                            <p class="text-white font-semibold">Сыпучие грузы</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="shield" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Требуется права</p>
+                                            <p class="text-blue-300 font-semibold">C</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-slate-300 text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 inline mr-1 text-amber-400"></i>
+                                    Мощный самосвал для перевозки строительных материалов и сыпучих грузов
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 md:mt-0 md:ml-6 flex flex-col items-end justify-between">
+                                <div class="price-tag rounded-xl p-4 text-center mb-4">
+                                    <div class="text-2xl font-bold text-amber-400">8,500 ₽/час</div>
+                                    <div class="text-slate-400 text-sm">залог: 150,000 ₽</div>
+                                </div>
+                                <button class="btn-hover-effecting px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold border border-amber-500/50 hover:from-amber-500 hover:to-orange-500 transition-all">
+                                    АРЕНДОВАТЬ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Truck 5 -->
+            <div class="glass-panel rounded-2xl overflow-hidden truck-item">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 h-48 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1557228114-c6d5c0c3445a?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Refrigerator Truck" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="md:w-3/4 p-6">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between h-full">
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <h3 class="text-2xl font-bold text-white">Mercedes Atego</h3>
+                                    <span class="text-slate-400 text-sm bg-slate-800/50 px-3 py-1 rounded-full">Рефрижератор</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="snowflake" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Температура</p>
+                                            <p class="text-white font-semibold">-25°C до +4°C</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="package" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Грузоподъёмность</p>
+                                            <p class="text-white font-semibold">12 тонн</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="bg-slate-800/50 p-2 rounded-lg">
+                                            <i data-lucide="thermometer" class="w-5 h-5 text-amber-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 text-xs">Тип груза</p>
+                                            <p class="text-white font-semibold">Скоропортящийся</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-slate-300 text-sm">
+                                    <i data-lucide="info" class="w-4 h-4 inline mr-1 text-amber-400"></i>
+                                    Рефрижератор для перевозки скоропортящихся продуктов с температурным контролем
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 md:mt-0 md:ml-6 flex flex-col items-end justify-between">
+                                <div class="price-tag rounded-xl p-4 text-center mb-4">
+                                    <div class="text-2xl font-bold text-amber-400">11,300 ₽/час</div>
+                                    <div class="text-slate-400 text-sm">залог: 220,000 ₽</div>
+                                </div>
+                                <button class="btn-hover-effecting px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold border border-amber-500/50 hover:from-amber-500 hover:to-orange-500 transition-all">
+                                    АРЕНДОВАТЬ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-slate-500 text-sm">
+            <p class="mb-2">Нажмите <span class="text-slate-400 font-medium">ESC</span> чтобы закрыть окно</p>
+            <p>Все грузовики застрахованы. Возврат залога при сдаче в исправном состоянии.</p>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Добавляем обработчики для кнопок аренды
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('АРЕНДОВАТЬ')) {
+                button.addEventListener('click', function() {
+                    const truckName = this.closest('.truck-item').querySelector('h3').textContent;
+                    const priceElement = this.closest('.truck-item').querySelector('.text-2xl');
+                    const price = priceElement ? priceElement.textContent : 'Цена не указана';
+                    
+                    // Создаем всплывающее окно
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-10 right-10 z-50 animate-fade-in';
+                    notification.innerHTML = `
+                        <div class="glass-panel p-4 rounded-xl shadow-2xl border-l-4 border-green-500 flex items-center gap-4 min-w-[300px]">
+                            <div class="bg-green-500/20 p-2 rounded-full">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Грузовик выбран!</h4>
+                                <p class="text-slate-300 text-xs mt-0.5">${truckName}<br>Стоимость: ${price}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    lucide.createIcons();
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 3000);
+                });
+            }
+        });
+
+        // Закрытие по ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                // Эффект закрытия
+                const mainContainer = document.querySelector('.max-w-4xl');
+                mainContainer.style.transform = 'scale(0.95)';
+                mainContainer.style.opacity = '0';
+                mainContainer.style.transition = 'all 0.3s ease';
+                
+                setTimeout(() => {
+                    console.log("Панель аренды закрыта");
+                    // В реальном приложении здесь будет закрытие интерфейса
+                }, 300);
+            }
+        });
+
+        // Анимация появления
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.truck-item');
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

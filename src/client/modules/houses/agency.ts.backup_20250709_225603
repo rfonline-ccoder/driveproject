@@ -1,0 +1,25 @@
+import { RageEvents } from '../../declaration/client';
+
+class AgencyInteraction {
+    constructor() {
+        this.init();
+    }
+
+    private init() {
+        mp.keys.bind(69, true, this.handleAgencyInteraction); // Клавиша "E"
+    }
+
+    private handleAgencyInteraction = () => {
+        const player = mp.players.local;
+        
+        // Проверяем, находится ли игрок в колшейпе агентства
+        const inAgencyShape = mp.colshapes.atPosition(player.position)?.getVariable('isAgencyShape');
+        
+        if (inAgencyShape) {
+            mp.events.callRemote('agency:openInterface');
+        }
+    }
+}
+
+const agencyInteraction = new AgencyInteraction();
+export default agencyInteraction; 

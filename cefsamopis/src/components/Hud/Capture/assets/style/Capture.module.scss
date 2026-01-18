@@ -1,0 +1,124 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.capture {
+  position: absolute;
+  pointer-events: none;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: pxToRem(17.5px, );
+
+  .inner {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: pxToRem(40px, );
+
+    .box {
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+
+      .name {
+        color: #FFF;
+        font-family: "DIN Pro";
+        font-size: pxToRem(20px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+
+      .score {
+        margin-left: pxToRem(38px, );
+        margin-right: pxToRem(32px, );
+
+        width: pxToRem(35px, );
+        height: pxToRem(35px, );
+
+        border-radius: pxToRem(8px, );
+
+        border: pxToRem(1.28px, ) solid #CF45FF;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &-inner {
+          width: pxToRem(25px, );
+          height: pxToRem(25px, );
+
+          border-radius: pxToRem(5px, );
+
+          background: radial-gradient(47.62% 50.59% at 50.5% 49.41%, rgba(207, 69, 255, 0.00) 0%, rgba(207, 69, 255, 0.15) 100%);
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          color: #FFF;
+          font-family: "DIN Pro";
+          font-size: pxToRem(14px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+      }
+
+      .skull {
+        width: pxToRem(24px, );
+        height: pxToRem(24px, );
+        flex-shrink: 0;
+      }
+    }
+
+    .commandTwo {
+      .score {
+        border: pxToRem(1.28px, ) solid #45FF6E;
+
+        .score-inner {
+          background: radial-gradient(47.62% 50.59% at 50.5% 49.41%, rgba(69, 255, 110, 0.00) 0%, rgba(69, 255, 110, 0.15) 100%);
+        }
+      }
+    }
+
+    .time {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .title {
+        color: #FFF;
+        text-align: center;
+        font-family: "DIN Pro";
+        font-size: pxToRem(14px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+
+        opacity: 0.4;
+      }
+
+      .number {
+        color: #FFF;
+        text-align: center;
+        font-family: "DIN Pro";
+        font-size: pxToRem(36px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+    }
+  }
+}

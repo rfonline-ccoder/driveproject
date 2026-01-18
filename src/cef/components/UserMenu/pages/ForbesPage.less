@@ -1,0 +1,226 @@
+.panelMenu_conteiner_content-forbes {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 2.3vh;
+
+  &_main {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    width: 100%;
+    height: 100%;
+
+    &-header {
+      width: 100%;
+      min-height: 6.7vh;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 0.16vh solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.8vh;
+      box-sizing: border-box;
+      padding: 0 1.7vh;
+
+      & span {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 1.7vh;
+        font-weight: 400;
+      }
+
+      & span:nth-child(1) {
+        width: 8%;
+      }
+
+      & span:nth-child(2) {
+        width: 25%;
+      }
+
+      & span:nth-child(3) {
+        width: 10%;
+      }
+
+      & span:nth-child(4) {
+        width: 8%;
+      }
+
+      & span:nth-child(5) {
+        width: 15%;
+      }
+
+      & span:nth-child(6) {
+        width: 15%;
+      }
+
+      & span:nth-child(7) {
+        width: 19%;
+        text-align: right;
+      }
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1vh;
+      overflow-y: auto;
+      max-height: 100%;
+
+      &::-webkit-scrollbar {
+        width: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: none;
+      }
+
+      &__item {
+        width: 100%;
+        min-height: 6.7vh;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.16vh solid rgba(255, 255, 255, 0.15);
+        border-radius: 0.8vh;
+        box-sizing: border-box;
+        padding: 0 1.7vh;
+        transition: all 0.3s;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        & span {
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 1.7vh;
+          font-weight: 400;
+          display: flex;
+          align-items: center;
+          gap: 0.6vh;
+
+          & svg {
+            width: 1.4vh;
+            height: 0.9vh;
+          }
+        }
+
+        & span:nth-child(1) {
+          width: 8%;
+        }
+
+        & span:nth-child(2) {
+          width: 25%;
+        }
+
+        & span:nth-child(3) {
+          width: 10%;
+
+          & b {
+            color: #45b2ef;
+            font-weight: 500;
+          }
+        }
+
+        & span:nth-child(4) {
+          width: 8%;
+        }
+
+        & span:nth-child(5) {
+          width: 15%;
+        }
+
+        & span:nth-child(6) {
+          width: 15%;
+        }
+
+        & span:nth-child(7) {
+          width: 19%;
+          text-align: right;
+          color: #45b2ef;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  &_leader {
+    position: relative;
+    width: 43.1vh;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+
+    & svg {
+      width: 100%;
+      height: auto;
+    }
+
+    & img {
+      width: 100%;
+      height: auto;
+    }
+
+    &-conteiner {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 13.7vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &_content {
+        display: flex;
+        align-items: center;
+        gap: 1vh;
+        z-index: 1;
+
+        & img {
+          width: 5vh;
+          height: 5vh;
+          border-radius: 50%;
+        }
+
+        &-text {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3vh;
+
+          & a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.4vh;
+          }
+
+          & p {
+            color: #fff;
+            font-size: 1.6vh;
+            font-weight: 500;
+          }
+        }
+
+        &-money {
+          color: #45b2ef;
+          font-size: 1.8vh;
+          font-weight: 500;
+          margin-left: auto;
+        }
+      }
+    }
+
+    &-money {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: auto;
+      z-index: 0;
+    }
+  }
+}
+

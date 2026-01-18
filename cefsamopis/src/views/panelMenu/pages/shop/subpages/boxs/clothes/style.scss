@@ -1,0 +1,176 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.item-wrapper {
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.8519vh;
+  display: flex;
+  flex-direction: column;
+  border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.15);
+  border-radius: pxToRem(12px, );
+  background: rgba(255, 255, 255, 0.04);
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .gender {
+    position: absolute;
+    z-index: 2;
+    top: pxToRem(20px, );
+    left: pxToRem(20px, );
+    display: flex;
+    gap: pxToRem(6px, );
+    background-color: rgba(255, 255, 255, 0.04);
+    border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.07);
+    border-radius: pxToRem(8px, );
+    width: pxToRem(36px, );
+    height: pxToRem(36px, );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ::v-deep svg {
+      width: pxToRem(18px, );
+      height: pxToRem(18px, );
+      flex-shrink: 0;
+    }
+  }
+
+  .discount {
+    position: absolute;
+    z-index: 2;
+    top: pxToRem(20px, );
+    left: pxToRem(66px, );
+    padding: 0 pxToRem(8px, );
+    background-color: rgba(255, 255, 255, 0.04);
+    border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.07);
+    border-radius: pxToRem(8px, );
+    height: pxToRem(36px, );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: pxToRem(8px, );
+    border: pxToRem(1px, ) solid var(--Rarity---color-rarity-five, #F0254A);
+    background: var(--Common---color-common-dismiss, #FF3629);
+
+    color: var(--Text---color-text-primary, #FFF);
+
+    font-family: "DIN Pro";
+    font-size: pxToRem(16px, );
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    letter-spacing: pxToRem(0.8px, );
+  }
+
+  .discountNumber {
+    position: absolute;
+    display: inline-block;
+    z-index: 2;
+    bottom: pxToRem(50px, );
+    right: pxToRem(20px, );
+
+    color: var(--Text---color-text-primary, #FFF);
+
+    font-family: "DIN Pro";
+    font-size: pxToRem(16px, );
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    letter-spacing: pxToRem(0.8px, );
+
+    opacity: 0.25;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 60%;
+      /* Чтобы линия была в центре текста */
+      width: 100%;
+      /* Линия займет всю ширину текста */
+      height: pxToRem(1px, );
+      /* Толщина линии */
+      background: white;
+      /* Цвет линии */
+      transform: rotate(-5deg);
+      /* Наклон линии */
+      transform-origin: left center;
+      /* Устанавливаем точку поворота */
+    }
+  }
+
+  .img {
+    display: flex;
+    width: 100%;
+    height: 18.7963vh;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .footer {
+    height: 2.7778vh;
+    display: flex;
+    flex-direction: row;
+    // width: 100%;
+    justify-content: space-between;
+
+    .name {
+      color: #fff;
+      font-size: 1.8519vh;
+      font-weight: 500;
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(6px, );
+      color: #fff;
+      font-size: 1.8519vh;
+      font-weight: 500;
+
+      &-img {
+        width: pxToRem(20px, );
+        height: pxToRem(20px, );
+      }
+    }
+  }
+}
+
+.rarity-common {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.10) 100%);
+  border-bottom: pxToRem(4px, ) solid #fff;
+}
+
+.rarity-uncommon {
+  background: linear-gradient(180deg, rgba(93, 255, 119, 0.02) 0%, rgba(93, 255, 119, 0.10) 100%);
+  border-bottom: pxToRem(4px, ) solid #5DFF77;
+}
+
+.rarity-epic {
+  background: linear-gradient(180deg, rgba(93, 197, 255, 0.02) 0%, rgba(93, 197, 255, 0.10) 100%);
+  border-bottom: pxToRem(4px, ) solid #5DC5FF;
+}
+
+.rarity-legendary {
+  background: linear-gradient(180deg, rgba(255, 190, 64, 0.02) 0%, rgba(255, 190, 64, 0.10) 100%);
+  border-bottom: pxToRem(4px, ) solid #FFBE40;
+}
+
+.rarity-relic {
+  background: linear-gradient(180deg, rgba(240, 37, 74, 0.02) 0%, rgba(240, 37, 74, 0.10) 100%);
+  border-bottom: pxToRem(4px, ) solid #F0254A;
+}

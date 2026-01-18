@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="filename" content="taxi-dashboard.html">
+    <title>Taxi Dispatch Interface</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rp: {
+                            bg: '#0f172a',
+                            panel: '#1e293b',
+                            accent: '#3b82f6',
+                            darkblue: '#172554',
+                            gold: '#fbbf24',
+                            green: '#22c55e',
+                            text: '#cbd5e1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #020617 0%, #172554 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 40px;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .row-hover:hover {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, rgba(15, 23, 42, 0) 100%);
+            border-left: 3px solid #3b82f6;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-entry {
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .main-wrapper {
+            width: 1440px;
+            min-height: 800px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper flex flex-col gap-6 p-6">
+        
+        <!-- Header Section -->
+        <div class="flex justify-between items-center bg-rp-panel/60 p-4 rounded-xl border border-white/5">
+            <div class="flex items-center gap-4">
+                <div class="h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="car-taxi-front" class="text-white h-7 w-7"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white tracking-wide">DRIVE TAXI</h1>
+                    <div class="flex items-center gap-2 text-sm text-rp-text">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span>Система распределения заказов v.2.4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="flex gap-8">
+                <div class="text-right">
+                    <p class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Водителей онлайн</p>
+                    <p class="text-xl font-bold font-mono text-white">42</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Активные заказы</p>
+                    <p class="text-xl font-bold font-mono text-blue-400" id="total-orders">0</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Мой заработок</p>
+                    <p class="text-xl font-bold font-mono text-green-400">
+                        <span id="earnings" data-raw="1250">1 250</span> ₽
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="flex justify-between items-center">
+            <div class="flex gap-2">
+                <button class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-md font-medium text-sm transition-all focus:ring-2 ring-blue-400 flex items-center gap-2 shadow-lg shadow-blue-900/50" onclick="addRealOrder()">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    Симуляция: Реальный заказ
+                </button>
+            </div>
+            
+            <div class="relative w-96">
+                <i data-lucide="search" class="absolute left-3 top-2.5 w-5 h-5 text-gray-500"></i>
+                <input type="text" placeholder="Поиск по ID или Имени..." class="w-full bg-[#111827] border border-gray-700 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block pl-10 p-2.5 placeholder-gray-600">
+            </div>
+        </div>
+
+        <!-- Main Table Container -->
+        <div class="glass-panel flex-1 rounded-2xl overflow-hidden flex flex-col relative min-h-[600px]">
+            
+            <!-- Table Header -->
+            <div class="grid grid-cols-12 gap-4 p-5 border-b border-gray-700/50 bg-[#0f172a]/90 text-xs font-semibold text-gray-400 uppercase tracking-wider sticky top-0 z-10">
+                <div class="col-span-1 text-center">ID</div>
+                <div class="col-span-3">Заказчик / Статус</div>
+                <div class="col-span-2">Откуда</div>
+                <div class="col-span-2">Куда</div>
+                <div class="col-span-1 text-center">Дистанция</div>
+                <div class="col-span-1 text-right">Стоимость</div>
+                <div class="col-span-2 text-right">Действие</div>
+            </div>
+
+            <!-- Orders List -->
+            <div id="orders-container" class="overflow-y-auto flex-1 p-2 space-y-1">
+                <!-- Orders will be injected here via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0f172a]/80 backdrop-blur-sm z-20">
+                <div class="p-4 bg-white/5 rounded-full mb-4">
+                    <i data-lucide="radio-tower" class="w-12 h-12 text-gray-500 animate-pulse"></i>
+                </div>
+                <h3 class="text-xl font-medium text-white">Поиск заказов...</h3>
+                <p class="text-gray-400 text-sm mt-2">Ожидание подключения клиентов</p>
+            </div>
+
+            <!-- Status Footer -->
+            <div class="p-3 bg-black/40 border-t border-white/5 flex justify-between items-center text-xs text-gray-500">
+                <span>drive-rp.ru • discord.gg/driverp</span>
+                <span>Нажмите <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700 text-gray-300 font-mono">F10</kbd> чтобы скрыть</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data & Config ---
+        const firstNames = ["Ivan", "Dmitry", "Alex", "Sergey", "Michael", "Trevor", "Franklin", "Vladimir", "Nikolai", "Boris"];
+        const lastNames = ["Petrov", "Ivanov", "Sidorov", "Volkov", "Smirnov", "Kuznetsov", "Popov", "Sokolov", "Clinton", "De Santa"];
+        const locations = ["Vinewood Hills", "Legion Square", "Sandy Shores", "Paleto Bay", "Los Santos Airport", "Davis", "Rockford Hills", "Vespucci Beach", "Mirror Park", "La Mesa"];
+        
+        let orders = [];
+        let orderIdCounter = 120;
+        const autoNpcInterval = 3000;
+
+        // --- Utils ---
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function getRandomElement(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(amount) + ' ₽';
+        }
+
+        // --- Logic ---
+        function generateOrder(isNpc = true) {
+            const hasAvatar = Math.random() > 0.5;
+            const fName = isNpc ? getRandomElement(firstNames) : "REAL_PLAYER";
+            const lName = isNpc ? getRandomElement(lastNames) : "VIP";
+            const fullName = `${fName}_${lName}`;
+            
+            const dist = randomInt(1, 15);
+            
+            return {
+                id: orderIdCounter++,
+                type: isNpc ? 'npc' : 'real',
+                name: fullName,
+                avatarHex: hasAvatar ? null : getRandomColor(),
+                from: getRandomElement(locations),
+                to: getRandomElement(locations),
+                distance: dist,
+                price: (dist * 50) + randomInt(10, 50),
+                lvl: randomInt(1, 100),
+                rating: (Math.random() * (5.0 - 3.5) + 3.5).toFixed(1),
+                timestamp: new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})
+            };
+        }
+
+        function getRandomColor() {
+            const colors = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-600', 'bg-purple-500', 'bg-pink-500'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function createRowHTML(order) {
+            const isNpc = order.type === 'npc';
+            const badgeClass = isNpc 
+                ? 'bg-gray-700/50 text-gray-400 border-gray-600' 
+                : 'bg-yellow-500/20 text-yellow-500 border-yellow-500/50 shadow-[0_0_10px_rgba(234,179,8,0.2)]';
+            
+            const badgeText = isNpc ? 'NPC' : 'ИГРОК';
+            
+            const avatarHTML = order.avatarHex 
+                ? `<div class="w-8 h-8 rounded-full ${order.avatarHex} flex items-center justify-center text-xs font-bold text-white">${order.name.charAt(0)}</div>`
+                : `<div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-gray-400"></i></div>`;
+
+            return `
+                <div class="row-hover grid grid-cols-12 gap-4 p-4 items-center bg-[#1e293b]/40 rounded-lg border border-transparent transition-all duration-200 animate-entry cursor-pointer group" id="order-${order.id}">
+                    <div class="col-span-1 text-center font-mono text-gray-500 text-sm">#${order.id}</div>
+                    
+                    <div class="col-span-3 flex items-center gap-3">
+                        ${avatarHTML}
+                        <div class="flex flex-col">
+                            <span class="font-medium text-gray-200 text-sm group-hover:text-white">${order.name}</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="text-[10px] uppercase px-1.5 py-0.5 rounded border ${badgeClass}">${badgeText}</span>
+                                <span class="text-[10px] text-gray-500">LVL ${order.lvl}</span>
+                                <span class="text-[10px] text-yellow-500 flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-current"></i> ${order.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2 text-sm text-gray-300 flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3 text-blue-500"></i> ${order.from}
+                    </div>
+
+                    <div class="col-span-2 text-sm text-gray-300 flex items-center gap-1">
+                        <i data-lucide="flag" class="w-3 h-3 text-red-500"></i> ${order.to}
+                    </div>
+
+                    <div class="col-span-1 text-center text-sm font-mono text-gray-400">${order.distance} км</div>
+
+                    <div class="col-span-1 text-right font-mono font-bold text-green-400">${formatCurrency(order.price)}</div>
+
+                    <div class="col-span-2 text-right">
+                        <button onclick="acceptOrder(${order.id})" class="bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white border border-blue-600/50 px-4 py-1.5 rounded text-xs font-medium transition-all uppercase tracking-wide">
+                            Принять
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Main Logic ---
+        function startSimulation() {
+            orders.push(generateOrder(true));
+            renderOrders();
+
+            setInterval(() => {
+                const realOrders = orders.filter(o => o.type === 'real');
+                
+                if (realOrders.length === 0 && orders.length < 7) {
+                    addNpcOrder();
+                } else if (orders.length < 3) {
+                    addNpcOrder();
+                }
+            }, autoNpcInterval);
+        }
+
+        function addNpcOrder() {
+            setTimeout(() => {
+                const newOrder = generateOrder(true);
+                orders.unshift(newOrder);
+                if (orders.length > 8) orders.pop();
+                renderOne(newOrder, true);
+                updateStats();
+            }, randomInt(500, 2000));
+        }
+
+        function addRealOrder() {
+            const order = generateOrder(false);
+            order.name = "Real_User_" + randomInt(1, 99);
+            order.price *= 2;
+            orders.unshift(order);
+            renderOne(order, true);
+            updateStats();
+        }
+
+        function renderOne(order, prepend = false) {
+            const container = document.getElementById('orders-container');
+            const html = createRowHTML(order);
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            const newElement = tempDiv.firstElementChild;
+
+            if (prepend) container.prepend(newElement);
+            else container.appendChild(newElement);
+            
+            lucide.createIcons();
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orders-container');
+            container.innerHTML = '';
+            
+            if (orders.length === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+            } else {
+                document.getElementById('empty-state').classList.add('hidden');
+                orders.forEach(order => renderOne(order));
+            }
+            updateStats();
+        }
+
+        function acceptOrder(id) {
+            const row = document.getElementById(`order-${id}`);
+            if (row) {
+                row.style.transform = 'translateX(100px)';
+                row.style.opacity = '0';
+                
+                setTimeout(() => {
+                    orders = orders.filter(o => o.id !== id);
+                    row.remove();
+                    updateStats();
+                    
+                    const earningsEl = document.getElementById('earnings');
+                    let current = parseInt(earningsEl.dataset.raw || '1250', 10);
+                    const bonus = randomInt(50, 200);
+                    current += bonus;
+                    
+                    earningsEl.dataset.raw = current;
+                    earningsEl.textContent = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(current);
+                }, 300);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('total-orders').innerText = orders.length;
+        }
+
+        // Init
+        window.onload = () => {
+            lucide.createIcons();
+            startSimulation();
+        };
+    </script>
+</body>
+</html>

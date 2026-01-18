@@ -1,0 +1,244 @@
+.drive-app-dark {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #222222 0%, #333333 100%);
+  color: #fff;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  overflow-y: auto;
+  border-radius: 34px;
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding: 54px 16px 16px 16px;
+}
+
+.drive-header {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.drive-title {
+  color: #ff9100;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.drive-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  gap: 16px;
+}
+
+.drive-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 145, 0, 0.2);
+  border-top: 3px solid #ff9100;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.drive-loading-text {
+  color: #ff9100;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.drive-empty-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  opacity: 0.7;
+}
+
+.drive-empty-img-wrap {
+  background: rgba(255, 145, 0, 0.1);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.drive-empty-img {
+  width: 40px;
+  height: 40px;
+}
+
+.drive-empty-text {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.drive-vehicle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.drive-vehicle-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 145, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.drive-vehicle-card:active {
+  transform: scale(0.98);
+}
+
+.drive-vehicle-img-wrap {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.drive-vehicle-img {
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+  max-height: 80px;
+}
+
+.drive-vehicle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.drive-vehicle-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+.drive-vehicle-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 2px 8px;
+  background: rgba(255, 145, 0, 0.2);
+  color: #ff9100;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.drive-vehicle-status-icon {
+  font-size: 10px;
+}
+
+.drive-vehicle-status-icon.online {
+  color: #4caf50;
+}
+
+.drive-vehicle-status-icon.offline {
+  color: #f44336;
+}
+
+.drive-vehicle-info {
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.drive-vehicle-number {
+  display: block;
+  font-size: 12px;
+  color: #ddd;
+  margin-bottom: 6px;
+}
+
+.drive-vehicle-fuel, .drive-vehicle-health {
+  display: block;
+  font-size: 12px;
+  color: #ddd;
+  margin-bottom: 4px;
+}
+
+.drive-vehicle-health {
+  margin-bottom: 0;
+}
+
+.drive-vehicle-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.drive-btn {
+  flex: 1;
+  background: rgba(255, 145, 0, 0.15);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(4px);
+}
+
+.drive-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 145, 0, 0.25);
+}
+
+.drive-btn svg {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.drive-btn-gps {
+  color: #4caf50;
+}
+
+.drive-btn-respawn {
+  color: #2196f3;
+}
+
+.drive-btn-lock {
+  color: #ff9100;
+} 

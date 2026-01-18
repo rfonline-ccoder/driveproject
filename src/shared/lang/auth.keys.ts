@@ -1,0 +1,26 @@
+// Ключи для локализации авторизации
+export const AUTH_LOCALIZATION_KEYS = {
+  auth_authorization: "components.NewAuth.NewAuth.33bdb6a5c12d90aa0b23158b216bf484", // "Авторизоваться"
+  auth_login: "components.NewAuth.NewAuth.6bf08fc7add929588f0cfbf041b9c824", // "Авторизоваться"
+  auth_login_button: "components.NewAuth.NewAuth.45a8a86ca095442312c0986fcbd2f5f3", // "Играть"
+  auth_password: "components.NewAuth.NewAuth.dbc00997aa2c7bebc93dcb4ca55c920b", // "Пароль"
+  auth_enter_password: "components.NewAuth.NewAuth.ac4fd12af6971a0912032a5d36e23b71", // "Установите пароль"
+  auth_enter_login: "components.NewAuth.NewAuth.0c0025b2254c43251d50f2f9492d8e14", // "Введите вход в систему"
+  auth_register: "components.NewAuth.NewAuth.a0d8269fefea147a594796e06f1a7451", // "Зарегистрировать"
+  auth_forgot_password: "components.NewAuth.NewAuth.8e1cc4122f5401fcca2dd2147f43f0d7", // "Забыли пароль?"
+  auth_reset_password: "components.NewAuth.NewAuth.f734da77f33d2706ca230e2c6ae7434c", // "Восстановление"
+  auth_reset_description: "components.NewAuth.NewAuth.2a0f4f6cbd75fb20fc7be76b47169487", // "Введите свою электронную почту, мы пришлем вам новый пароль"
+  auth_email: "components.NewAuth.NewAuth.f04d061dbd7571ed44734de9f6d6b441", // "Ваша электронная почта"
+  auth_enter_email: "components.NewAuth.NewAuth.ff9776e0d74364da9857b3771d4bd403", // "Введите электронное письмо"
+  auth_back: "components.NewAuth.NewAuth.176ce52a36791739c5ff4927c5b7a77d", // "Вернемся к разрешению"
+  auth_restore: "components.NewAuth.NewAuth.bf2e2041e35516445e4ac73c6b2b4919", // "Отправить код"
+  auth_max_characters: "components.NewAuth.NewAuth.a733a1873b6057d14e8f4219905c39af", // "Ошибка" (заменим на более подходящий текст)
+  auth_login_description: "components.NewAuth.NewAuth.c2473dbe23fe14dc7a2b183cabebff31", // "Войдите, чтобы начать игру"
+  auth_create_account: "components.NewAuth.NewAuth.a0d8269fefea147a594796e06f1a7451", // "Зарегистрировать"
+  auth_forgot_password_text: "components.NewAuth.NewAuth.8e1cc4122f5401fcca2dd2147f43f0d7", // "Забыли пароль?"
+  auth_login_placeholder: "components.NewAuth.NewAuth.6bf08fc7add929588f0cfbf041b9c824", // "Авторизоваться"
+  auth_password_placeholder: "components.NewAuth.NewAuth.dbc00997aa2c7bebc93dcb4ca55c920b", // "Пароль"
+  auth_email_placeholder: "components.NewAuth.NewAuth.f04d061dbd7571ed44734de9f6d6b441", // "Ваша электронная почта"
+  auth_reset_button: "components.NewAuth.NewAuth.bf2e2041e35516445e4ac73c6b2b4919", // "Отправить код"
+  auth_description: "components.NewAuth.NewAuth.c2473dbe23fe14dc7a2b183cabebff31", // "Войдите, чтобы начать игру"
+}; 

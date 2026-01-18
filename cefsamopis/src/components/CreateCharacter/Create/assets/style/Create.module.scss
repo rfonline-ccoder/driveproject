@@ -1,0 +1,270 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.create {
+  position: absolute;
+  top: pxToRem(221px, );
+  left: pxToRem(95px, );
+
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(30px, );
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(30px, );
+
+    height: pxToRem(672px, );
+
+    padding-bottom: pxToRem(10px, );
+
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+
+    .genders {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(15px, );
+
+      &-text {
+        width: pxToRem(326px, );
+
+        color: #FFF;
+        font-family: "DIN Pro";
+        font-size: pxToRem(18px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+
+        opacity: 0.3;
+      }
+
+      .gender {
+        cursor: pointer;
+
+        width: pxToRem(60px, );
+        height: pxToRem(60px, );
+
+        background: rgba(255, 255, 255, 0.05);
+
+        border-radius: pxToRem(4px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        transition: all 0.8s ease;
+
+        &:hover {
+          opacity: 0.5;
+        }
+      }
+
+      .gender :deep(svg) {
+        width: pxToRem(30px, );
+        height: pxToRem(30px, );
+      }
+
+      .gFemale {
+        &:hover {
+          background: rgba(255, 73, 161, 0.25);
+
+          :deep(svg) {
+            path {
+              transition: all 0.8s ease;
+              opacity: 0.5;
+              fill: #FF71BE;
+            }
+          }
+        }
+      }
+
+      .gMale {
+        &:hover {
+          background: rgba(73, 122, 255, 0.25);
+
+          :deep(svg) {
+            path {
+              transition: all 0.8s ease;
+              opacity: 0.5;
+              fill: #537AFF;
+            }
+          }
+        }
+      }
+
+      .gFemale-active {
+        background: rgba(255, 73, 161, 0.25);
+
+        :deep(svg) {
+          path {
+            transition: all 0.8s ease;
+            opacity: 0.5;
+            fill: #FF71BE;
+          }
+        }
+      }
+
+      .gMale-active {
+        background: rgba(73, 122, 255, 0.25);
+
+        :deep(svg) {
+          path {
+            transition: all 0.8s ease;
+            opacity: 1;
+            fill: #537AFF;
+          }
+        }
+      }
+    }
+
+    .field {
+      width: pxToRem(326px, );
+      height: pxToRem(69px, );
+
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+
+      padding: 0 pxToRem(15px, );
+
+      border-radius: pxToRem(8px, );
+      border: pxToRem(2px, ) solid rgba(255, 255, 255, 0.20);
+
+
+      &-input {
+        width: 100%;
+
+        color: #FFF;
+        font-family: "DIN Pro";
+        font-size: pxToRem(18px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+
+        background: transparent;
+        border: none;
+        user-select: none;
+        outline: none;
+
+        &::placeholder {
+          opacity: 0.3;
+        }
+      }
+    }
+
+    .text {
+      width: pxToRem(326px, );
+
+      color: #FFF;
+      font-family: "DIN Pro";
+      font-size: pxToRem(18px, );
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+
+      opacity: 0.3;
+    }
+
+    .languages {
+      display: flex;
+      flex-direction: column;
+      gap: pxToRem(15px, );
+
+      .language {
+        cursor: pointer;
+
+        width: pxToRem(326px, );
+
+        padding: pxToRem(28px, ) pxToRem(15px, );
+
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(12px, );
+
+        border-radius: pxToRem(8px, );
+        border: pxToRem(2px, ) solid rgba(255, 255, 255, 0.20);
+
+        &-header {
+          display: flex;
+          align-items: center;
+          gap: pxToRem(10px, );
+
+          transition: all 0.8s ease;
+
+          color: rgba(255, 255, 255, 0.3);
+          font-family: "DIN Pro";
+          font-size: pxToRem(18px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+
+          &:deep(svg) {
+            transition: all 0.8s ease;
+
+            width: pxToRem(24px, );
+            height: pxToRem(16px, );
+
+            filter: grayscale(100%);
+          }
+        }
+
+        &-descsription {
+          color: #537AFF;
+          font-family: "DIN Pro";
+          font-size: pxToRem(18px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+
+        &:hover {
+          transition: all 0.8s ease;
+
+          .language-header {
+            color: rgba(255, 255, 255, 1);
+          }
+
+          border: pxToRem(2px, ) solid #316CC6;
+
+          &:deep(svg) {
+            width: pxToRem(24px, );
+            height: pxToRem(16px, );
+
+            filter: grayscale(0%);
+          }
+        }
+      }
+
+      .language-selected {
+        background: rgba(49, 108, 198, 0.25);
+        border: none;
+
+        .language-header {
+          color: rgba(255, 255, 255, 1);
+        }
+
+        &:deep(svg) {
+          width: pxToRem(24px, );
+          height: pxToRem(16px, );
+
+          filter: grayscale(0%);
+        }
+      }
+
+      .language.language-selected:hover {
+        border: none;
+      }
+    }
+  }
+}

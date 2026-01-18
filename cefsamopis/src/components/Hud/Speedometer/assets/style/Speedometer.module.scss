@@ -1,0 +1,315 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.centrized {
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+}
+
+.centrized-top {
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.centrized-gor {
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+.nhud_speedometer {
+  position: absolute;
+  z-index: 0;
+  bottom: 0vh;
+  right: 2vh;
+  width: 23vh;
+  height: 26vh;
+  zoom: 1.1;
+  color: #fff;
+}
+
+.nhud_speedometer_main {
+  position: relative;
+  width: 23vh;
+  height: 23vh;
+}
+
+.progress-ring-wrapper {
+  inline-size: 100%;
+  block-size: 100%;
+  position: absolute;
+  z-index: 20;
+}
+
+.progress-ring-wrapper.rpm {
+  width: 89.5%;
+  height: 89.5%;
+}
+
+.progress-ring-wrapper.fuel {
+  left: -2vh;
+  top: -1.75vh;
+  width: 115%;
+  height: 115%;
+}
+
+.progress-ring__circle-background {
+  stroke: url(#speedometer_gradient);
+}
+
+.progress-ring-wrapper.rpm .progress-ring__circle-background {
+  stroke: url(#speedometer_gradient2);
+}
+
+.progress-ring-wrapper .progress-ring-container {
+  position: relative;
+  -webkit-transform-origin: center;
+  transform-origin: center;
+  -webkit-transform: rotate(-215deg);
+  transform: rotate(-215deg)
+}
+
+.progress-ring-wrapper .progress-ring-container svg {
+  position: relative;
+  display: grid;
+}
+
+.progress-ring-wrapper .progress-ring-container svg .progress-ring__circle {
+  stroke: white;
+}
+
+.progress-ring-wrapper.rpm .progress-ring-container svg .progress-ring__circle {
+  stroke: rgb(255, 255, 255, .2);
+}
+
+.nhud_speedometer_data {
+  position: absolute;
+  text-align: center;
+}
+
+.nhud_speedometer_data_kmh {
+  font-size: 1.75vh;
+  opacity: .65;
+  margin-bottom: 1.5vh;
+}
+
+.nhud_speedometer_data_speed b {
+  opacity: .5;
+  font-weight: 600;
+  font-size: 5vh;
+}
+
+.nhud_speedometer_data_speed {
+  font-size: 5vh;
+  font-weight: 600;
+}
+
+.nhud_speedometer_data_help {
+  position: relative;
+  margin-top: .75vh;
+  display: flex;
+  height: 2.4vh;
+  margin-left: .25vh;
+}
+
+.nhud_speedometer_data_help svg {
+  position: relative;
+  margin: auto 1vh;
+}
+
+.nhud_speedometer_fuel_icon {
+  position: absolute;
+  left: 0;
+  bottom: 4.5vh;
+}
+
+.nhud_speedometer_fuel_icon svg {
+  width: 1.75vh;
+  height: 1.75vh;
+}
+
+.nhud_speedometer_extra {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  top: -2.5vh;
+  display: flex;
+}
+
+.nhud_speedometer_extra div {
+  position: relative;
+  margin: 0 .25vh;
+  width: 2vh;
+  font-size: 1.25vh;
+  height: 3vh;
+  line-height: 3vh;
+  text-align: center;
+  background: rgb(255, 255, 255, .1);
+  border-radius: .5vh;
+  opacity: .5;
+}
+
+.nhud_speedometer_extra p {
+  margin: auto 0;
+  margin-left: .5vh;
+  font-size: 1.25vh;
+  opacity: .5;
+}
+
+.nhud_speedometer_extra div.nhud_speedometer_extra_active {
+  opacity: 1;
+}
+
+//SPEEDO 2
+.hud_speedometer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30vh;
+  /* background: red; */
+}
+
+.hud_speedometer_block {
+  position: relative;
+  text-align: right;
+  color: white;
+  margin-right: 1vh;
+  bottom: 1vh;
+}
+
+.hud_speedometer_block h1 {
+  position: relative;
+  height: fit-content;
+  font-size: 7vh;
+  text-shadow: 0 0 1.5vh rgba(0, 0, 0, .15);
+}
+
+.hud_speedometer_block h1 span {
+  position: relative;
+  top: -1.5vh;
+  background: linear-gradient(-180deg, rgb(var(--main-server-lightcolor)), rgba(var(--main-server-color)));
+  color: rgb(230, 243, 255);
+  box-shadow: 0 0 4vh rgba(var(--main-server-lightcolor), .75);
+  padding: 1.5vh 1.75vh;
+  font-size: 3vh;
+  border-radius: .5vh;
+}
+
+.hud_speedometer_block nav {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  height: 2.75vh;
+  float: right;
+  margin: .5vh 0;
+  right: -.3vh;
+}
+
+.hud_speedometer_block nav div {
+  position: relative;
+  width: 2.05vh;
+  height: 2.25vh;
+  font-size: 1.25vh;
+  border-radius: .5vh;
+  text-align: center;
+  line-height: 2.5vh;
+  color: rgba(255, 255, 255, .3);
+  outline: .2vh solid rgba(255, 255, 255, .3);
+  margin: 0 .5vh;
+}
+
+.hud_speedometer_block nav div.hud_speedometer_nav_active {
+  outline-color: white;
+  color: white;
+}
+
+.hud_speedometer_background {
+  position: fixed;
+  bottom: 0;
+  transform: matrix(1, 0, 0, 1, 0, 0);
+  right: 0;
+  background: radial-gradient(100% 100% at 100% 100%, rgba(var(--main-server-bgcolor), .2) 0, transparent 100%);
+  width: 30%;
+  height: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hud_speedometer_extra {
+  position: relative;
+  width: fit-content;
+  float: right;
+  height: 3vh;
+  display: flex;
+  margin-top: 1vh;
+}
+
+.hud_speedometer_extra_fuel {
+  position: relative;
+  display: flex;
+  float: right;
+  margin-left: 3vh;
+}
+
+.hud_speedometer_extra_fuel p {
+  font-size: 1.5vh;
+  margin-right: .5vh;
+  line-height: 3vh;
+  text-shadow: 0 0 2vh rgb(255, 255, 255, .9);
+  font-weight: 500;
+}
+
+.hud_speedometer_extra_fuel span svg {
+  position: relative;
+  width: 2.1vh;
+  top: .45vh;
+  height: 2.1vh;
+  fill: rgb(var(--main-orange))
+}
+
+.hud_speedometer_extra_icon {
+  position: relative;
+  width: 3vh;
+  margin: 0 .25vh;
+}
+
+.hud_speedometer_extra_icon svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.75vh;
+  height: 1.75vh;
+  opacity: .5;
+}
+
+.hud_speedometer_extra_icon.active svg {
+  opacity: 1;
+}
+
+.hud_speedometer_extra_icon svg path {
+  stroke: white;
+}
+
+.hud_speedometer_extra_icon.belt svg path {
+  animation: BeltImpulse 1s infinite;
+}
+
+@keyframes BeltImpulse {
+  from {
+    stroke: rgb(255, 0, 0);
+  }
+
+  50% {
+    stroke: rgb(255, 0, 0, .25);
+  }
+
+  to {
+    stroke: rgb(255, 0, 0);
+  }
+}

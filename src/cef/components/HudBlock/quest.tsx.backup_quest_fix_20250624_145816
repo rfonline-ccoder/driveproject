@@ -1,0 +1,395 @@
+import "./style.less";
+import "./quest.less";
+import React, { Component } from "react";
+const svgs = Object.fromEntries(
+	Object.entries(import.meta.glob("./images/svg/*.svg", { eager: true })).map(
+		([key, value]) => {
+			const name = key.match(/\/([^/]+)\.svg$/)[1];
+			return [name, value.default];
+		},
+	),
+);
+import { QUESTS_DATA } from "../../../shared/quests";
+import { CustomEvent } from "../../modules/custom.event";
+import { StorageAlertData } from "../../../shared/alertsSettings";
+import { alertsEnable } from "../App";
+import { QuestDto, QuestStepDto } from "../../../shared/advancedQuests/dtos";
+import Target from "./images/svg/Target";
+import FlagQuest from "./images/svg/FlagQuest";
+import { LangString } from "../../modules/lang";
+
+export class HudQuestClass extends Component<
+	{
+		alertsData: StorageAlertData;
+	},
+	{
+		data?: [number, [boolean, number][], boolean];
+		advancedQuests: QuestDto[];
+		inpubg?: boolean;
+		display: boolean;
+	}
+> {
+	constructor(props: any) {
+		super(props);
+
+		this.state = {
+			display: true,
+			advancedQuests: [],
+		};
+
+		CustomEvent.register("quest:data", (data: string) => {
+			this.setState({ data: JSON.parse(data) });
+		});
+
+		CustomEvent.register("advancedQuests::updateQuest", (data: QuestDto) => {
+			const quest = this.state.advancedQuests.find(
+				(quest) => quest.questName === data.questName,
+			);
+			if (quest) {
+				quest.steps = data.steps;
+			} else {
+				this.state.advancedQuests.push(data);
+			}
+
+			this.setState({ advancedQuests: this.state.advancedQuests });
+		});
+
+		CustomEvent.register("advancedQuests::deleteQuest", (questName: string) => {
+			const questIdx = this.state.advancedQuests.findIndex(
+				(quest) => quest.questName === questName,
+			);
+			if (questIdx === -1) {
+				return;
+			}
+
+			this.state.advancedQuests.splice(questIdx, 1);
+			this.setState({
+				advancedQuests: this.state.advancedQuests,
+			});
+		});
+
+		CustomEvent.register("hud:pubg", () => {
+			this.setState({ inpubg: true });
+		});
+		CustomEvent.register("hud:pubghide", () => {
+			this.setState({ inpubg: false });
+		});
+		// CustomEvent.register('alerts:enable', (data: StorageAlertData) => {
+		//     this.setState({display: !!data.questLines});
+		// })
+	}
+	get questData() {
+		if (!this.state.data) return null;
+		return QUESTS_DATA.find((q) => q.id === this.state.data[0]);
+	}
+
+	// Функция для получения переведенного названия квеста
+	getQuestName(): string {
+		if (!this.questData) return "";
+		
+		// Если name пустая или содержит только пробелы, пытаемся найти ключ по ID квеста
+		if (!this.questData.name || this.questData.name.trim() === "") {
+			const questId = this.questData.id;
+			try {
+				switch(questId) {
+					case 1: return LangString("quests.7417593e4781b7d3aad44b3da8b7fbbf" as any) || "Познакомьтесь с Стэнли";
+					case 2: return LangString("quests.775b53f8a4f314b2fd2f0065294be06c" as any) || "По телефону";
+					case 3: return LangString("quests.368404c3833f51f23c4a6459e350e1ed" as any) || "Получение документов";
+					case 4: return LangString("quests.b7fd6ea8c08b1a48e5649afbeadce5d2" as any) || "Познакомьтесь с окрестностями";
+					case 5: return LangString("quests.b0a57ff6fb5ae8940a910f690b7075e9" as any) || "Работать на Тони";
+					case 6: return LangString("quests.cb879cd60fb8260872b0c62d7e51cd25" as any) || "Получить лицензию";
+					case 7: return LangString("quests.a5302b4a82c8aa53449609bcac427682" as any) || "Заплатить где угодно";
+					case 8: return LangString("quests.3326a16bf4c8bfb51ef422c3fdda5674" as any) || "Опасный район";
+					case 9: return LangString("quests.5f3a0d6b94b7a1610f86a2126a2c3000" as any) || "Темные дела";
+					case 10: return LangString("quests.a871b58ed7f0c2d512f91b33b0d6e2f6" as any) || "Тест на целостность";
+					default: return `Квест ${questId}`;
+				}
+			} catch (error) {
+				console.error("Ошибка локализации названия квеста:", error);
+				return `Квест ${questId}`;
+			}
+		}
+		
+		// Если name есть, но может быть не локализованным, пытаемся найти перевод
+		try {
+			const localizedName = LangString(this.questData.name as any);
+			return localizedName || this.questData.name;
+		} catch (error) {
+			console.warn("Не удалось локализовать название квеста:", this.questData.name, error);
+			return this.questData.name;
+		}
+	}
+
+	// Функция для получения переведенного названия задачи
+	getTaskName(task: any, taskIndex: number): string {
+		if (!task || (!task.nameTask || task.nameTask.trim() === "")) {
+			// Пытаемся найти ключ локализации по квесту и индексу задачи
+			const questId = this.questData?.id;
+			try {
+				if (questId === 1) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.c43ebcdb66faeaef32f9df57a0866c5d" as any) || "Найдите Стэнли";
+						case 1: return LangString("quests.ef0ea73e441ec8e015cead25f8e4676a" as any) || "Найти Росс";
+						case 2: return LangString("quests.df5ad4d55fc8a7754328950f16242197" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 2) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.8ac41534c9299686c6ab38ecb985373a" as any) || "Купить сим-карту";
+						case 1: return LangString("quests.06a5c3623b7d6bbbe3f6b6953f4752b7" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 3) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.de153b42c5e687f20cbfd8e0e8dd92bc" as any) || "Получение документов";
+						case 1: return LangString("quests.adddde20fa0d77aa69c30f632014139e" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 4) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.158c7ae8c5a157580a91b035a3d53e43" as any) || "Купить энергию";
+						case 1: return LangString("quests.2e70b5e0ee6b4a59c81f48051462619e" as any) || "Купить фишки";
+						case 2: return LangString("quests.ef5941ca9c6fc2e2398980127f5ef0fc" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 5) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.23a707e00b32aed82ec49d2893b3a232" as any) || "Заработайте свои первые деньги";
+						case 1: return LangString("quests.ef5941ca9c6fc2e2398980127f5ef0fc" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 6) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.get_license_task_1" as any) || "Получите водительские права";
+						case 1: return LangString("quests.return_to_stanley" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 7) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.pay_anywhere_task_1" as any) || "Оплатите счет в банкомате";
+						case 1: return LangString("quests.return_to_stanley" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 8) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.dangerous_area_task_1" as any) || "Исследуйте опасный район";
+						case 1: return LangString("quests.return_to_stanley" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 9) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.dark_business_task_1" as any) || "Выполните темное дело";
+						case 1: return LangString("quests.return_to_stanley" as any) || "Вернуться в Стэнли";
+					}
+				} else if (questId === 10) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.integrity_test_task_1" as any) || "Пройдите тест на целостность";
+						case 1: return LangString("quests.return_to_stanley" as any) || "Вернуться в Стэнли";
+					}
+				}
+				return `Задача ${taskIndex + 1}`;
+			} catch (error) {
+				console.error("Ошибка локализации названия задачи:", error);
+				return `Задача ${taskIndex + 1}`;
+			}
+		}
+		
+		// Если nameTask есть, пытаемся найти перевод
+		try {
+			const localizedName = LangString(task.nameTask as any);
+			return localizedName || task.nameTask;
+		} catch (error) {
+			console.warn("Не удалось локализовать название задачи:", task.nameTask, error);
+			return task.nameTask;
+		}
+	}
+
+	// Функция для получения переведенного описания задачи
+	getTaskDesc(task: any, taskIndex: number): string {
+		if (!task || (!task.descTask || task.descTask.trim() === "")) {
+			// Пытаемся найти ключ локализации по квесту и индексу задачи
+			const questId = this.questData?.id;
+			try {
+				if (questId === 1) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.0d6494b7489a56d7b2624659d31810f0" as any) || "Найдите квестового персонажа";
+						case 1: return LangString("quests.b8defa0a8a7c56f87a272beebb4b480a" as any) || "Вы можете найти Росса на карте";
+						case 2: return LangString("quests.7cf4723ea1656bb2fe322ef14f239720" as any) || "Заполните квест и соберите свою награду";
+					}
+				} else if (questId === 2) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.611dbfcffdf24540e29df51384ff21be" as any) || "Перейти в любой магазин электроники";
+						case 1: return LangString("quests.b6d8df9ff0c30b1cb03e8ef7c45a502d" as any) || "Заполните квест и соберите свою награду";
+					}
+				} else if (questId === 3) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.50dbd43cb2e3da891b6deed7a89ba132" as any) || "Идентификационный карт - это универсальный документ, который вы можете получить в мэрии!";
+						case 1: return LangString("quests.244ee041ddc3f932bd83791c0b53e17b" as any) || "Заполните квест и соберите свою награду";
+					}
+				} else if (questId === 4) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.a7373552477729686ef62a2bd411c2a2" as any) || "Купить энергетический напиток в любом 24/7 магазине";
+						case 1: return LangString("quests.d0318f93938de2ba5b2991921fa50329" as any) || "Купить чипсы в любом магазине 24/7";
+						case 2: return LangString("quests.9b8c44da96917d5d17889552a356af80" as any) || "Заполните квест и соберите свою награду";
+					}
+				} else if (questId === 5) {
+					switch(taskIndex) {
+						case 0: return LangString("quests.fb7e1200624d9147ce2a873a3384e00d" as any) || "Перейдите в гараж Тони и заработайте 700 долларов";
+						case 1: return LangString("quests.9b8c44da96917d5d17889552a356af80" as any) || "Заполните квест и соберите свою награду";
+					}
+				}
+				return "";
+			} catch (error) {
+				console.error("Ошибка локализации описания задачи:", error);
+				return "";
+			}
+		}
+		
+		// Если descTask есть, пытаемся найти перевод
+		try {
+			const localizedDesc = LangString(task.descTask as any);
+			return localizedDesc || task.descTask;
+		} catch (error) {
+			console.warn("Не удалось локализовать описание задачи:", task.descTask, error);
+			return task.descTask;
+		}
+	}
+	get firstUnfinishedTask() {
+		return this.state.data[1].findIndex((q) => !q[0]);
+	}
+
+	getStepsToRender(quest: QuestDto): QuestStepDto[] {
+		const steps: QuestStepDto[] = [];
+
+		for (let step of quest.steps) {
+			if (step.completed && step.notShowIfCompleted) {
+				continue;
+			}
+
+			steps.push(step);
+
+			if (!step.completed) {
+				break;
+			}
+		}
+
+		return steps;
+	}
+
+	render() {
+		if (this.state.inpubg) return <></>;
+		if (!!this.props.alertsData.questLines) return <></>;
+		return (
+			<>
+				{this.questData && (
+					<div className="hud-quest">
+						<div className="hud-quest-header">
+							<FlagQuest />
+							<span>{this.getQuestName()}</span>
+						</div>
+						<div className="hud-quest-list">
+							{this.questData.tasks.map((task, taskid) => {
+								// if (!this.state.data[1][taskid]) return <></>;
+								return (
+									<div key={taskid} className="hud-quest-list-box">
+										<div className="hud-quest-list-box-text">
+											<span
+												className={
+													"hud-quest-list-box-text-name " +
+													(this.state.data[1][taskid][0]
+														? "hud-quest-list-box-text-name-done"
+														: null)
+												}
+											>
+												{this.getTaskName(task, taskid)}
+											</span>
+											{this.firstUnfinishedTask === taskid && task.descTask ? (
+												<span className="hud-quest-list-box-text-desc">
+													{this.getTaskDesc(task, taskid)}
+												</span>
+											) : null}
+										</div>
+										<div
+											className={
+												"hud-quest-list-box-target " +
+												(this.state.data[1][taskid][0]
+													? "hud-quest-list-box-target-done"
+													: null)
+											}
+										>
+											<Target />
+										</div>
+									</div>
+								);
+							})}
+						</div>
+					</div>
+				)}
+				{/* { this.questData &&
+                <div className="hud-quest-line-wrapper">
+                    <div className="title-row">
+                        <p className="p-title">{this.getQuestName()}</p>
+                        <div className="icon-wrap">
+                            <img src={svgs['target']} width="24" height="24"/>
+                        </div>
+                    </div>
+                    <div className="hud-quest-line-wrap">
+                        {this.questData.tasks.map((task, taskid) => {
+                            // if (!this.state.data[1][taskid]) return <></>;
+                            return <div
+                                className={"hud-quest-line-item " + (this.state.data[1][taskid][0] ? 'done' : 'not-executed')}>
+                                <div className="hud-quest-line-row">
+                                    <p className="p-title">{this.getTaskName(task, taskid)}</p>
+                                    <div className="icon-wrap">
+                                        <img src={svgs['target']} width="24" height="24"/>
+                                    </div>
+                                </div>
+                                {this.firstUnfinishedTask === taskid && task.descTask ? <div className="hud-quest-line-row">
+                                    <div className="hint-text">
+                                        <p>{this.getTaskDesc(task, taskid)}</p>
+                                    </div>
+                                    <div className="icon-wrap"></div>
+                                </div> : <></>}
+                            </div>
+                        })}
+
+                    </div>
+                </div>
+            } */}
+
+				{this.state.advancedQuests &&
+					this.state.advancedQuests.map((quest) => {
+						return (
+							<div className="hud-quest-line-wrapper">
+								<div className="title-row">
+									<p className="p-title">{quest.questName}</p>
+									<div className="icon-wrap">
+										<img src={svgs["target"]} width="24" height="24" />
+									</div>
+								</div>
+
+								<div className="hud-quest-line-wrap">
+									{this.getStepsToRender(quest).map((step) => {
+										return (
+											<div
+												className={
+													"hud-quest-line-item " +
+													(step.completed ? "done" : "not-executed")
+												}
+											>
+												<div className="hud-quest-line-row">
+													<p className="p-title">{step.name}</p>
+
+													{!step.completed &&
+														step.count != null &&
+														step.countGoal != null && (
+															<div className="hud-quest-count-wrap">
+																<p>
+																	{step.count} / {step.countGoal}
+																</p>
+															</div>
+														)}
+												</div>
+											</div>
+										);
+									})}
+								</div>
+							</div>
+						);
+					})}
+			</>
+		);
+	}
+}

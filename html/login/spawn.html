@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Drive Project - Выбор спавна</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config (та же, что в логине) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        drive: {
+                            blue: '#1E54B7',
+                            dark: '#0e1b38',
+                            hover: '#2968db',
+                            gradientStart: '#2b5ecc',
+                            gradientEnd: '#10398a'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .glass-panel {
+            background: rgba(13, 19, 33, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.6);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 30px 70px -15px rgba(30,84,183,0.35);
+        }
+
+        .bg-gta {
+            background-image: url('https://images.unsplash.com/photo-1605218457336-92a061eb3263?q=80&w=2500&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center relative overflow-hidden font-sans">
+
+    <!-- Фон -->
+    <div class="fixed inset-0 bg-gta z-0"></div>
+    <div class="fixed inset-0 bg-gradient-to-br from-gray-900/92 via-blue-950/50 to-black/85 z-0"></div>
+
+    <!-- Декоративные световые пятна -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-15%] left-[-10%] w-[600px] h-[600px] bg-drive-blue rounded-full mix-blend-screen blur-[140px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-[-20%] right-[-15%] w-[700px] h-[700px] bg-indigo-700 rounded-full mix-blend-screen blur-[160px] opacity-15"></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-6xl px-5 md:px-8 py-12">
+
+        <div class="text-center mb-10 animate-slide-up">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+                ВЫБОР МЕСТОПОЛОЖЕНИЯ
+            </h1>
+            <p class="mt-3 text-gray-400 text-lg md:text-xl">
+                Выберите, где начнётся ваша новая жизнь в штате
+            </p>
+        </div>
+
+        <!-- Карточки спавнов -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 animate-fade-in">
+
+            <!-- 1. Дом -->
+            <div id="spawn-home" class="glass-panel rounded-2xl overflow-hidden transition-all duration-500 card-hover group cursor-pointer spawn-card" data-spawn-id="0">
+                <div class="h-2 bg-gradient-to-r from-transparent via-drive-blue to-transparent"></div>
+                
+                <div class="p-6 md:p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-drive-gradientStart/30 to-drive-gradientEnd/20 flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
+                        <i data-lucide="home" class="w-10 h-10 text-drive-blue"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2">ДОМА</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        В своей квартире или доме<br>Самый комфортный и безопасный старт
+                    </p>
+
+                    <button class="spawn-button w-full py-3.5 rounded-xl font-semibold bg-gradient-to-r from-drive-gradientStart to-drive-gradientEnd hover:from-blue-500 hover:to-blue-700 transition-all shadow-lg shadow-blue-900/40 group-hover:shadow-blue-700/50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        ПОЯВИТЬСЯ ДОМА
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Организация -->
+            <div id="spawn-org" class="glass-panel rounded-2xl overflow-hidden transition-all duration-500 card-hover group cursor-pointer spawn-card" data-spawn-id="1">
+                <div class="h-2 bg-gradient-to-r from-transparent via-indigo-500 to-transparent"></div>
+                
+                <div class="p-6 md:p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-indigo-600/30 to-purple-800/20 flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
+                        <i data-lucide="briefcase" class="w-10 h-10 text-indigo-400"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2">ОРГАНИЗАЦИЯ</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        Появиться на базе своей семьи/банды<br>Идеально для командной игры
+                    </p>
+
+                    <button class="spawn-button w-full py-3.5 rounded-xl font-semibold bg-gradient-to-r from-indigo-600 to-indigo-800 hover:from-indigo-500 hover:to-indigo-700 transition-all shadow-lg shadow-indigo-900/40 group-hover:shadow-indigo-700/50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        СПАВН В ОРГАНИЗАЦИИ
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Семья -->
+            <div id="spawn-family" class="glass-panel rounded-2xl overflow-hidden transition-all duration-500 card-hover group cursor-pointer spawn-card" data-spawn-id="2">
+                <div class="h-2 bg-gradient-to-r from-transparent via-pink-600 to-transparent"></div>
+                
+                <div class="p-6 md:p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-600/30 to-rose-700/20 flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart" class="w-10 h-10 text-pink-400"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2">В СЕМЬЕ</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        Рядом со своей второй половинкой<br>Романтический и душевный вариант
+                    </p>
+
+                    <button class="spawn-button w-full py-3.5 rounded-xl font-semibold bg-gradient-to-r from-pink-600 to-rose-700 hover:from-pink-500 hover:to-rose-600 transition-all shadow-lg shadow-pink-900/40 group-hover:shadow-pink-700/50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        ПОЯВИТЬСЯ В СЕМЬЕ
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Последнее место -->
+            <div id="spawn-last" class="glass-panel rounded-2xl overflow-hidden transition-all duration-500 card-hover group cursor-pointer spawn-card" data-spawn-id="3">
+                <div class="h-2 bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+                
+                <div class="p-6 md:p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-600/30 to-teal-700/20 flex items-center justify-center backdrop-blur-sm border border-white/10 group-hover:scale-110 transition-transform">
+                        <i data-lucide="map-pin" class="w-10 h-10 text-emerald-400"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-2">ПОСЛЕДНЕЕ МЕСТО</h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        Там, где вы в последний раз вышли<br>Классический и самый быстрый вариант
+                    </p>
+
+                    <button class="spawn-button w-full py-3.5 rounded-xl font-semibold bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 transition-all shadow-lg shadow-emerald-900/40 group-hover:shadow-emerald-700/50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        СПАВН НА ПОСЛЕДНЕМ МЕСТЕ
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Данные о доступности спавнов
+        let spawnData = {
+            canSpawnHouse: false,
+            haveHouse: false,
+            haveFamily: false,
+            haveFamilyHouse: false,
+            fraction: 0,
+            nextSpawnTime: 0
+        };
+
+        // Функция для обновления данных спавна
+        window.updateSpawnData = function(data) {
+            spawnData = data;
+            updateSpawnButtons();
+        };
+
+        // Обновление состояния кнопок в зависимости от доступности
+        function updateSpawnButtons() {
+            // Дом (id: 0) - доступен если canSpawnHouse && haveHouse
+            const homeButton = document.querySelector('#spawn-home .spawn-button');
+            const homeAvailable = spawnData.canSpawnHouse && spawnData.haveHouse;
+            if (homeButton) {
+                homeButton.disabled = !homeAvailable;
+                if (homeAvailable) {
+                    homeButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    homeButton.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+
+            // Организация (id: 1) - доступна если fraction > 0
+            const orgButton = document.querySelector('#spawn-org .spawn-button');
+            const orgAvailable = spawnData.fraction > 0;
+            if (orgButton) {
+                orgButton.disabled = !orgAvailable;
+                if (orgAvailable) {
+                    orgButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    orgButton.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+
+            // Семья (id: 2) - доступна если haveFamily && haveFamilyHouse
+            const familyButton = document.querySelector('#spawn-family .spawn-button');
+            const familyAvailable = spawnData.haveFamily && spawnData.haveFamilyHouse;
+            if (familyButton) {
+                familyButton.disabled = !familyAvailable;
+                if (familyAvailable) {
+                    familyButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    familyButton.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+
+            // Последнее место (id: 3) - всегда доступно
+            const lastButton = document.querySelector('#spawn-last .spawn-button');
+            if (lastButton) {
+                lastButton.disabled = false;
+                lastButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // RAGE:MP API emulation для CEF
+        window.mp = {
+            trigger: function(eventName, ...args) {
+                // Для событий клиента
+                if (window.customevent && window.customevent.triggerServer) {
+                    window.customevent.triggerServer(eventName, ...args);
+                }
+            }
+        };
+
+        // Обработчики кликов на кнопки спавна
+        document.querySelectorAll('.spawn-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (this.disabled) return;
+                
+                const card = this.closest('.spawn-card');
+                const spawnId = parseInt(card.getAttribute('data-spawn-id'));
+                
+                // Отправляем выбор на сервер через RAGE:MP событие
+                if (window.mp && window.mp.trigger) {
+                    window.mp.trigger('ee8f3f8479b79', 'spawn:select', spawnId.toString());
+                }
+            });
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSpawnButtons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+// Базовые размеры
+@base-font-size: 16px;
+@base-line-height: 1.5;
+
+// Брейкпоинты
+@breakpoints: {
+  hd: 1366px;
+  fhd: 1920px;
+  2k: 2048px;
+  4k: 3840px;
+  8k: 7680px;
+}
+
+// Масштабирование
+:root {
+  --scale-factor: 1;
+  
+  @media (min-width: @breakpoints[hd]) {
+    --scale-factor: 1;
+  }
+  
+  @media (min-width: @breakpoints[fhd]) {
+    --scale-factor: 1.25;
+  }
+  
+  @media (min-width: @breakpoints[2k]) {
+    --scale-factor: 1.5;
+  }
+  
+  @media (min-width: @breakpoints[4k]) {
+    --scale-factor: 2;
+  }
+  
+  @media (min-width: @breakpoints[8k]) {
+    --scale-factor: 4;
+  }
+}
+
+// Адаптивные размеры
+.adaptive-size(@size) {
+  @result: calc(@size * var(--scale-factor));
+}
+
+// Миксины для адаптивности
+.adaptive-font-size(@size) {
+  font-size: .adaptive-size(@size);
+}
+
+.adaptive-spacing(@property, @size) {
+  @{property}: .adaptive-size(@size);
+}
+
+.adaptive-width(@size) {
+  width: .adaptive-size(@size);
+}
+
+.adaptive-height(@size) {
+  height: .adaptive-size(@size);
+}
+
+// Миксин для безопасной области
+.safe-area() {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// Миксин для адаптивного грида
+.adaptive-grid(@columns: 12, @gap: 16px) {
+  display: grid;
+  grid-template-columns: repeat(@columns, 1fr);
+  gap: .adaptive-size(@gap);
+}
+
+// Миксин для адаптивного флекса
+.adaptive-flex(@gap: 16px) {
+  display: flex;
+  gap: .adaptive-size(@gap);
+}
+
+// Миксин для адаптивных отступов
+.adaptive-padding(@size) {
+  padding: .adaptive-size(@size);
+}
+
+.adaptive-margin(@size) {
+  margin: .adaptive-size(@size);
+} 

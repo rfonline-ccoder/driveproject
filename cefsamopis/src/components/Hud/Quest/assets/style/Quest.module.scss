@@ -1,0 +1,82 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.quest {
+  position: absolute;
+  top: pxToRem(136px, );
+  right: pxToRem(26px, );
+
+  height: pxToRem(117px, );
+
+  padding-right: pxToRem(18px, );
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+
+  .title {
+    color: #FF9C09;
+    text-align: right;
+    font-family: "DIN Pro";
+    font-size: pxToRem(18px, );
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .text {
+    margin-top: pxToRem(3px, );
+    margin-bottom: pxToRem(6px, );
+
+    width: pxToRem(204px, );
+
+    color: rgba(255, 255, 255, 0.75);
+    text-align: right;
+    font-family: "DIN Pro";
+    font-size: pxToRem(12px, );
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    /* 18px */
+    letter-spacing: pxToRem(0.3px, );
+  }
+
+  .reward {
+    display: flex;
+    align-items: center;
+    gap: pxToRem(4px, );
+
+    &-text {
+      color: #FFF;
+      text-align: right;
+      font-family: "DIN Pro";
+      font-size: pxToRem(14px, );
+      font-style: normal;
+      font-weight: 400;
+      line-height: 100%;
+      letter-spacing: pxToRem(0.35px, );
+    }
+
+    &-img {
+      user-select: none;
+
+      width: pxToRem(16px, );
+      height: pxToRem(16px, );
+    }
+  }
+
+  .back {
+    position: absolute;
+    user-select: none;
+    right: pxToRem(18px, );
+
+    width: pxToRem(123px, );
+    height: pxToRem(99px, );
+  }
+}

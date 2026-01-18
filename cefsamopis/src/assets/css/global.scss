@@ -1,0 +1,134 @@
+:root {
+  --main-server-color: 69, 178, 239;
+  /* --main-server-color: 140, 175, 245; */
+  --main-server-lightcolor: 123, 204, 250;
+  --main-server-darkcolor: 44, 148, 207;
+  --main-server-bgcolor: 3, 8, 20;
+
+  --main-text-shadow: 0 0 .8vh rgb(0, 0, 0, .25);
+  --main-filter-shadow: drop-shadow(0 0 .05vw rgba(0, 0, 0, .5));
+  --main-text-color-shadow: 0 0 .8vh rgb(var(--main-server-color));
+
+  --main-orange: 248, 142, 45;
+  --main-armor: 45, 163, 248;
+  --main-heal: 149, 240, 57;
+
+  --ui-disabled-white: 142, 142, 142;
+  --transition-duration: .15s;
+
+  --color-Audio_player: 27, 236, 96;
+}
+
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video,
+input {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  border: 0;
+  vertical-align: baseline;
+  outline: none;
+}
+
+html {
+  font-size: 1.482vmin;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+body {
+  margin: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

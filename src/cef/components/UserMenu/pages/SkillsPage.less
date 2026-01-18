@@ -1,0 +1,183 @@
+
+.panelMenu_conteiner_content-skills {
+  width: 100%;
+  height: 52.8125rem;
+  display: flex;
+  gap: 1.7vh;
+
+  &_infoMenu {
+    pointer-events: none;
+    position: fixed;
+    z-index: 10;
+    width: 400px;
+    height: fit-content;
+    padding: 2.6vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    border-radius: 1.125rem;
+    background: radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%), radial-gradient(50% 50% at 50% 50%, #111622 0%, #090F1D 100%);
+    font-weight: 500;
+
+    & a {
+      font-size: 1.8vh;
+    }
+
+    & p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1.6vh;
+    }
+  }
+
+  &_data {
+    min-width: 41.3vh;
+    background: rgba(255, 255, 255, 0.04);
+    border: 0.16vh solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.1vh;
+
+    & span {
+      width: 100%;
+      min-height: 8vh;
+      display: flex;
+      align-items: center;
+      text-indent: 3vh;
+      font-size: 2vh;
+      font-weight: 400;
+    }
+
+    &-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &_item {
+        width: 100%;
+        min-height: 8.6vh;
+        border-top: 0.16vh solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.3vh;
+
+        & a {
+          margin-left: 3vh;
+          color: rgba(255, 255, 255, 0.5);
+          font-weight: 500;
+          font-size: 1.6vh;
+        }
+
+        & p {
+          margin-left: 3vh;
+          font-size: 2vh;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  &_conteiner {
+    position: relative;
+    width: 100%;
+    max-height: 100%;
+    height: fit-content;
+    overflow-y: auto;
+    display: grid;
+    gap: 1vh;
+    grid-template-columns: repeat(auto-fit, minmax(37vh, 0.8fr));
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &-item {
+      width: 99.3%;
+      height: 18.8vh;
+      background: radial-gradient(289.36% 113.12% at 0% 0%,
+          rgba(69, 178, 239, 0.08) 0%,
+          rgba(69, 178, 239, 0) 100%),
+        radial-gradient(100% 186% at 100% 0%,
+          rgba(69, 178, 239, 0.15) 0%,
+          rgba(69, 178, 239, 0) 100%),
+        rgba(255, 255, 255, 0.04);
+      border: 0.1vh solid rgba(255, 255, 255, 0.15);
+      border-radius: 1.1vh;
+      padding: 2.3vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      &_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        & p {
+          font-weight: 500;
+          font-size: 1.8vh;
+        }
+
+        &-info {
+          width: 4.8vh;
+          height: 4.8vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 255, 255, 0.04);
+          border-radius: 0.8vh;
+          transition: background 0.33s;
+          cursor: pointer;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.13);
+          }
+        }
+      }
+
+      &_data {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65vh;
+
+        &-text {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 1.6vh;
+          font-weight: 500;
+          color: #fff;
+
+          & p b {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.5);
+          }
+        }
+
+        &-line {
+          width: 100%;
+          height: 0.4vh;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 1.1vh;
+          position: relative;
+          overflow: hidden;
+
+          &-progress {
+            height: 100%;
+            background-color: #45b2ef;
+            border-radius: 1.1vh;
+            transition: width 0.3s;
+          }
+        }
+      }
+    }
+  }
+}
+

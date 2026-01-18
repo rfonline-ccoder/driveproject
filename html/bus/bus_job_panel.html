@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="filename" content="bus_driver_job_panel.html">
+    <title>Трудоустройство: Водитель автобуса</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rp: {
+                            bg: '#0f172a',
+                            panel: 'rgba(30, 41, 59, 0.7)',
+                            border: 'rgba(59, 130, 246, 0.2)',
+                            primary: '#2563eb',
+                            accent: '#60a5fa',
+                            danger: '#ef4444',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.1) 0px, transparent 50%);
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(71, 85, 105, 0.4);
+        }
+
+        .btn-hover-effecting {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-hover-effecting:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .kbd-key {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            border: 1px solid #475569;
+            box-shadow: 0 4px 0 #0f172a;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #e2e8f0;
+            display: inline-block;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center text-white relative">
+
+    <!-- Background Elements -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- UI Container -->
+    <div class="relative z-10 w-full max-w-4xl p-6 animate-fade-in-up">
+        
+        <!-- Header Strip -->
+        <div class="flex justify-between items-center mb-6 pl-2">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600/20 p-2 rounded-lg border border-blue-500/30">
+                    <i data-lucide="bus" class="w-6 h-6 text-blue-400"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold tracking-tight text-white drop-shadow-md">BUS DRIVER</h2>
+                    <p class="text-xs text-slate-400 uppercase tracking-wider font-medium">ВОДИТЕЛЬ АВТОБУСА</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-panel rounded-2xl shadow-glow overflow-hidden relative">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-600 opacity-80"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 h-full min-h-[400px]">
+                
+                <!-- Left Side: Visual -->
+                <div class="md:col-span-2 bg-slate-900/50 border-r border-slate-700/50 p-8 flex flex-col justify-center items-center relative overflow-hidden group">
+                     <img src="https://images.unsplash.com/photo-1567808291548-fc3a6c7d4e8f?q=80&w=1000&auto=format&fit=crop" 
+                          alt="Bus driver" 
+                          class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay group-hover:scale-105 transition-transform duration-700">
+                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent"></div>
+
+                     <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center shadow-lg mb-4 border-4 border-slate-800">
+                            <i data-lucide="bus" class="w-10 h-10 text-slate-900"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">Водитель автобуса</h3>
+                        <p class="text-sm text-blue-400 font-medium">Вакансия открыта</p>
+                        
+                        <div class="mt-6 w-full space-y-2">
+                            <div class="flex justify-between text-xs text-slate-400 border-b border-slate-700 pb-1">
+                                <span>Зарплата: </span>
+                                <span class="text-green-400 font-semibold">600 ₽ - 2500 ₽ / смена</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-400 border-b border-slate-700 pb-1">
+                                <span>Ваш уровень на работе: </span>
+                                <span class="text-green-400 font-semibold">0</span>
+                            </div>                            
+                            <div class="flex justify-between text-xs text-slate-400 border-b border-slate-700 pb-1">
+                                <span>Требования: </span>
+                                <span class="text-blue-300">Категория D</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-400 pb-1">
+                                <span>График: </span>
+                                <span class="text-slate-200">Сменный / По маршрутам</span>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+
+                <!-- Right Side: Content & Actions -->
+                <div class="md:col-span-3 p-8 flex flex-col relative">
+                    
+                    <div class="flex-grow">
+                        <div class="mb-6">
+                            <span class="px-2 py-1 rounded bg-blue-500/10 text-blue-400 text-xs font-semibold border border-blue-500/20">НОВОЕ ПРЕДЛОЖЕНИЕ</span>
+                        </div>
+                        
+                        <h1 class="text-3xl font-bold text-white mb-4 leading-tight">
+                            Готов возить <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">жителей штата?</span>
+                        </h1>
+
+                        <div class="bg-slate-800/40 rounded-xl p-5 border border-slate-700/50 mb-6">
+                            <p class="text-slate-300 leading-relaxed text-sm">
+                                Стань водителем общественного транспорта Los Santos. Езди по маршрутам, соблюдай расписание и помогай жителям города перемещаться быстро и комфортно.
+                            </p>
+                            <div class="mt-4 flex items-start gap-3">
+                                <i data-lucide="info" class="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0"></i>
+                                <p class="text-slate-300 text-sm">
+                                    После трудоустройства вы автоматически получите автобус и первую метку маршрута на карте. Следуйте по чекпоинтам, останавливайтесь на остановках для посадки пассажиров и получайте оплату по завершении круга.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="grid grid-cols-2 gap-4 mt-auto">
+                        <button onclick="handleDecline()" class="btn-hover-effecting group flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-slate-600 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-500 bg-transparent font-medium transition-all">
+                            <i data-lucide="x" class="w-5 h-5 group-hover:text-red-400 transition-colors"></i>
+                            <span>Нет, не моё</span>
+                        </button>
+                        
+                        <button onclick="handleAccept()" class="btn-hover-effecting relative overflow-hidden group flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-blue-600 text-white font-semibold border border-blue-500 shadow-lg shadow-blue-900/20 hover:bg-blue-500 hover:shadow-blue-600/30 transition-all">
+                            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>Да, на маршрут!</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Hint -->
+        <div class="mt-4 text-center">
+            <p class="text-slate-500 text-xs font-medium tracking-wide">
+                Нажмите <span class="text-slate-400">ESC</span> чтобы закрыть окно
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-10 right-10 translate-x-32 opacity-0 transition-all duration-500 z-50 pointer-events-none">
+        <div class="glass-panel p-4 rounded-lg shadow-2xl border-l-4 border-green-500 flex items-center gap-4 min-w-[300px]">
+            <div class="bg-green-500/20 p-2 rounded-full">
+                <i data-lucide="bus" class="w-6 h-6 text-green-400"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm">Поздравляем!</h4>
+                <p class="text-slate-300 text-xs mt-0.5">Вы трудоустроены. Автобус заспавнен!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function handleAccept() {
+            const notification = document.getElementById('notification');
+            const mainContent = document.querySelector('.max-w-4xl');
+
+            notification.classList.remove('translate-x-32', 'opacity-0');
+            
+            console.log("Bus driver job accepted. Spawn bus and start route.");
+
+            setTimeout(() => {
+                mainContent.style.transform = 'scale(0.95)';
+                mainContent.style.opacity = '0';
+                setTimeout(() => {
+                    mainContent.style.display = 'none';
+                }, 300);
+            }, 2000);
+        }
+
+        function handleDecline() {
+            const mainContent = document.querySelector('.max-w-4xl');
+            mainContent.style.transform = 'scale(0.95) translateY(10px)';
+            mainContent.style.opacity = '0';
+            setTimeout(() => {
+                mainContent.style.display = 'none';
+            }, 300);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                handleDecline();
+            }
+        });
+    </script>
+</body>
+</html>

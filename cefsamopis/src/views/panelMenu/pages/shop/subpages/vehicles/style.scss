@@ -1,0 +1,133 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.vehicles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(40px, );
+
+  .filter {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: pxToRem(20px, );
+
+    .engineType {
+      flex-shrink: 0;
+      width: 6.22%;
+      height: pxToRem(56px, );
+
+      display: flex;
+      align-items: center;
+
+      border-radius: pxToRem(8px, );
+      border: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+      background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+      &-box {
+        cursor: pointer;
+
+        width: 50%;
+        height: pxToRem(56px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: pxToRem(8px, );
+
+        &::v-deep svg {
+          width: pxToRem(18px, );
+          height: pxToRem(18px, );
+
+          & path {
+            fill: white;
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+
+    .engineType-box.engineType-tank.engineType-box-active {
+      background: var(--Background---color-background-block-main, radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), radial-gradient(186.26% 141.42% at 100% 0%, rgba(69, 178, 239, 0.15) 0%, rgba(69, 178, 239, 0.00) 100%), rgba(255, 255, 255, 0.04));
+    }
+
+    .engineType-box.engineType-electro.engineType-box-active {
+      background: var(--Background---color-background-block-main, radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), radial-gradient(186.26% 141.42% at 100% 0%, rgba(69, 178, 239, 0.15) 0%, rgba(69, 178, 239, 0.00) 100%), rgba(255, 255, 255, 0.04));
+    }
+
+    .engineType-box.engineType-tank.engineType-box-active ::v-deep svg path {
+      fill: #45B2EF;
+      opacity: 1;
+    }
+
+    .engineType-box.engineType-electro.engineType-box-active ::v-deep svg path {
+      fill: #ffee00;
+      opacity: 1;
+    }
+
+    .search {
+      width: 94%;
+      height: pxToRem(56px, );
+
+      border-radius: pxToRem(8px, );
+      border: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+      background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+      display: flex;
+      align-items: center;
+      gap: pxToRem(12px, );
+
+      padding: 0 pxToRem(12px, );
+
+      &-img {
+        pointer-events: none;
+
+        width: pxToRem(18px, );
+        height: pxToRem(18px, );
+      }
+
+      &-input {
+        width: 100%;
+
+        background: transparent;
+        border: none;
+        user-select: none;
+
+        color: rgba(255, 255, 255);
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(16px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: pxToRem(0.8px, );
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.50);
+        }
+      }
+    }
+  }
+
+  .list {
+    width: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 58.963vh;
+    display: grid;
+    box-sizing: border-box;
+    gap: pxToRem(20px, );
+    grid-template-columns: repeat(auto-fill, minmax(21.6563vw, 1fr));
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "name": "Bumer N5 F91 Turing",
+      "model": "m5f91",
+      "price": 500,
+      "img": "https://cdn.majestic-files.com/img/vehicles/m5f91.png",
+      "engineType": 0,
+      "rarity": "common",
+      "discount": 0
+    }
+  ]
+}
+

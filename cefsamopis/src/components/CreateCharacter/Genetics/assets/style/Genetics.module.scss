@@ -1,0 +1,189 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.genetics {
+  position: absolute;
+  top: pxToRem(221px, );
+  left: pxToRem(95px, );
+
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(30px, );
+
+  .parents {
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(30px, );
+
+    .parent {
+      width: pxToRem(545px, );
+      height: pxToRem(305px, );
+
+      padding: pxToRem(25px, );
+
+      border-radius: pxToRem(16px, );
+      background: rgba(255, 255, 255, 0.05);
+
+      display: flex;
+      flex-direction: column;
+      gap: pxToRem(12px, );
+
+      .header {
+        flex-shrink: 0;
+
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(5px, );
+
+        .title {
+          color: #537AFF;
+          font-family: "DIN Pro";
+          font-size: pxToRem(18px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+
+        .type {
+          color: #FFF;
+          font-family: "DIN Pro";
+          font-size: pxToRem(24px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+      }
+
+      .list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: pxToRem(16px, );
+
+        overflow: auto;
+
+        &::-webkit-scrollbar {
+          width: 0;
+        }
+
+        .box {
+          cursor: pointer;
+          position: relative;
+
+          width: pxToRem(85px, );
+          height: pxToRem(85px, );
+
+          border-radius: pxToRem(6px, );
+          background: rgba(255, 255, 255, 0.05);
+
+          overflow: hidden;
+          transition: all 0.8s ease;
+          border: pxToRem(1px, ) solid transparent;
+
+          &-img {
+            opacity: 0.3;
+            pointer-events: none;
+
+            width: pxToRem(85px, );
+            height: pxToRem(85px, );
+          }
+
+          &:hover {
+            border: pxToRem(1px, ) solid #537AFF;
+            background: rgba(49, 108, 198, 0.10);
+
+            .box-img {
+              opacity: 0.5;
+            }
+          }
+        }
+
+        .box-active {
+          border: pxToRem(1px, ) solid #537AFF;
+          background: rgba(49, 108, 198, 0.10);
+
+          .box-img {
+            opacity: 1;
+          }
+        }
+
+        .box.box-active:hover {
+          .box-img {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .similarity {
+    width: pxToRem(545px, );
+
+    padding: pxToRem(15px, );
+
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(10px, );
+
+    border-radius: pxToRem(8px, );
+    background: rgba(255, 255, 255, 0.05);
+
+    &-header {
+      color: #537AFF;
+      font-family: "DIN Pro";
+      font-size: pxToRem(18px, );
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .range {
+      display: flex;
+      flex-direction: column;
+      gap: pxToRem(10px);
+
+      &-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+
+        color: #FFF;
+        font-family: "DIN Pro";
+        font-size: pxToRem(18px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+
+      & input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: pxToRem(5px, );
+        background: rgba(255, 255, 255, 0.25);
+        background-image: linear-gradient(#fff, #fff);
+        background-repeat: no-repeat;
+      }
+
+      & input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 11px;
+        width: 11px;
+        border-radius: 3px;
+        background: #FFF;
+      }
+
+      & input[type=range]::-webkit-slider-runnable-track {
+        -webkit-appearance: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+      }
+    }
+  }
+}

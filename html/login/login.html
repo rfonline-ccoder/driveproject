@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="filename" content="gta5-login.html">
+    <title>Drive Project - Авторизация</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        drive: {
+                            blue: '#1E54B7', // Primary from logo
+                            dark: '#0e1b38',
+                            hover: '#2968db',
+                            gradientStart: '#2b5ecc',
+                            gradientEnd: '#10398a'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(13, 19, 33, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .input-glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .input-glass:focus-within {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #2b5ecc;
+            box-shadow: 0 0 15px rgba(43, 94, 204, 0.2);
+        }
+
+        /* Background image fix */
+        .bg-gta {
+            background-image: url('https://images.unsplash.com/photo-1605218457336-92a061eb3263?q=80&w=2500&auto=format&fit=crop'); 
+            /* Alternative: Night city rain */
+            /* background-image: url('https://images.unsplash.com/photo-1516086822-2637996c9e0d?q=80&w=2500&auto=format&fit=crop'); */
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center relative overflow-hidden font-sans">
+
+    <!-- Background Layer -->
+    <div class="fixed inset-0 bg-gta z-0"></div>
+    
+    <!-- Gradient Overlay for readability -->
+    <div class="fixed inset-0 bg-gradient-to-br from-gray-900/90 via-blue-900/40 to-black/80 z-0"></div>
+
+    <!-- Decorative Elements -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-drive-blue rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-indigo-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20"></div>
+    </div>
+
+    <!-- Main Container (Restrained width for large screens, centered) -->
+    <main class="relative z-10 w-full max-w-[1440px] px-4 md:px-0 flex flex-col items-center justify-center min-h-screen animate-slide-up">
+        
+        <!-- Auth Card -->
+        <div class="w-full max-w-[440px] glass-panel rounded-2xl overflow-hidden relative group">
+            
+            <!-- Top Accent Line -->
+            <div class="h-1 w-full bg-gradient-to-r from-transparent via-drive-blue to-transparent"></div>
+
+            <div class="p-8 md:p-10">
+                
+                <!-- Logo Section -->
+                <div class="flex justify-center mb-8 transform transition-transform duration-500 hover:scale-105">
+                    <img src="images/logo.png" 
+                         alt="Drive Project Logo" 
+                         class="h-8 md:h-10 object-contain drop-shadow-[0_0_15px_rgba(37,99,235,0.4)]">
+                </div>
+
+                <!-- Tabs (Login/Register) -->
+                <div class="flex p-1 bg-black/20 rounded-xl mb-8 border border-white/5">
+                    <button id="tab-login" class="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 bg-white/10 text-white shadow-lg border border-white/10" onclick="switchTab('login')">
+                        Вход
+                    </button>
+                    <button id="tab-register" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/5" onclick="switchTab('register')">
+                        Регистрация
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="login-form" class="space-y-5 animate-fade-in">
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Логин</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="user" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="text" id="login-username" placeholder="Логин" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Пароль</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs mt-2">
+                        <label class="flex items-center space-x-2 cursor-pointer group">
+                            <input type="checkbox" id="remember-me" class="form-checkbox bg-white/5 border-white/20 rounded text-drive-blue focus:ring-0 w-4 h-4 checked:bg-drive-blue">
+                            <span class="text-gray-400 group-hover:text-white transition-colors">Запомнить меня</span>
+                        </label>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors">Забыли пароль?</a>
+                    </div>
+
+                    <div id="login-error" class="text-red-400 text-xs mt-2 hidden"></div>
+                    <button id="login-button" class="w-full py-3.5 mt-4 rounded-xl font-bold text-white bg-gradient-to-r from-drive-gradientStart to-drive-gradientEnd hover:from-blue-500 hover:to-blue-700 transform hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_20px_rgba(30,84,183,0.4)] flex items-center justify-center gap-2 group">
+                        <span>ВОЙТИ НА СЕРВЕР</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- REGISTER FORM (Hidden by default) -->
+                <div id="register-form" class="space-y-4 hidden">
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Логин</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="user-plus" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="text" id="register-username" placeholder="Логин" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Email адрес</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="email" id="register-email" placeholder="example@mail.ru" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Придумайте пароль</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="password" id="register-password" placeholder="••••••••" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1">Повторение пароля</label>
+                        <div class="input-glass rounded-xl flex items-center px-4 py-3 group">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-500 group-focus-within:text-drive-gradientStart transition-colors"></i>
+                            <input type="password" id="register-repeat-password" placeholder="••••••••" class="bg-transparent border-none outline-none text-sm text-white w-full ml-3 placeholder-gray-500 focus:ring-0">
+                        </div>
+                    </div>
+                    
+                    <div id="register-error" class="text-red-400 text-xs mt-2 hidden"></div>
+                    <button id="register-button" class="w-full py-3.5 mt-6 rounded-xl font-bold text-white bg-gradient-to-r from-drive-gradientStart to-drive-gradientEnd hover:from-blue-500 hover:to-blue-700 transform hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_20px_rgba(30,84,183,0.4)] flex items-center justify-center gap-2 group">
+                        <span>СОЗДАТЬ АККАУНТ</span>
+                        <i data-lucide="user-check" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        
+
+    </main>
+
+    <script>
+        // Use standard Lucide createIcons
+        lucide.createIcons();
+
+        // Загружаем сохраненный логин при загрузке страницы
+        // Используем setTimeout чтобы убедиться что DOM готов
+        setTimeout(function() {
+            loadSavedLogin();
+        }, 100);
+
+        // RAGE:MP API
+        let mp = window.mp || {};
+        if (!mp.trigger) {
+            mp.trigger = function(eventName, ...args) {
+                if (window.customevent && window.customevent.triggerServer) {
+                    window.customevent.triggerServer(eventName, ...args);
+                }
+            };
+        }
+
+        // Инициализация customevent для вызова серверных событий
+        if (typeof window.customevent === 'undefined') {
+            window.customevent = {};
+        }
+
+        // callServer - вызов серверного события с ожиданием ответа
+        if (!window.customevent.callServer) {
+            window.customevent.callServer = function(eventName, ...args) {
+                return new Promise(function(resolve, reject) {
+                    const requestId = Date.now() + Math.random();
+                    const responseHandler = function(event) {
+                        window.removeEventListener('customevent:response:' + requestId, responseHandler);
+                        if (event.detail && event.detail.error) {
+                            reject(new Error(event.detail.error));
+                        } else {
+                            resolve(event.detail || event);
+                        }
+                    };
+                    window.addEventListener('customevent:response:' + requestId, responseHandler);
+                    
+                    // Отправляем запрос на клиент через RAGE:MP
+                    if (window.mp && window.mp.trigger) {
+                        window.mp.trigger('ee8f3f8479b79', 'callServer', requestId, eventName, JSON.stringify(args));
+                    } else {
+                        // Fallback - используем прямой вызов если mp.trigger недоступен
+                        console.error('RAGE:MP API not available');
+                        reject(new Error('RAGE:MP API not available'));
+                    }
+                    
+                    // Таймаут на случай если ответ не придет
+                    setTimeout(function() {
+                        window.removeEventListener('customevent:response:' + requestId, responseHandler);
+                        reject(new Error('Timeout'));
+                    }, 10000);
+                });
+            };
+        }
+
+        // Загрузка сохраненного логина при открытии страницы
+        function loadSavedLogin() {
+            try {
+                const savedLogin = localStorage.getItem('rage_login_username');
+                const rememberMe = localStorage.getItem('rage_remember_me') === 'true';
+                
+                if (savedLogin && rememberMe) {
+                    document.getElementById('login-username').value = savedLogin;
+                    document.getElementById('remember-me').checked = true;
+                }
+            } catch (e) {
+                console.error('Error loading saved login:', e);
+            }
+        }
+
+        // Сохранение логина
+        function saveLogin(username, remember) {
+            try {
+                if (remember) {
+                    localStorage.setItem('rage_login_username', username);
+                    localStorage.setItem('rage_remember_me', 'true');
+                } else {
+                    localStorage.removeItem('rage_login_username');
+                    localStorage.removeItem('rage_remember_me');
+                }
+            } catch (e) {
+                console.error('Error saving login:', e);
+            }
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            // Animation classes
+            const activeClasses = ['bg-white/10', 'text-white', 'shadow-lg', 'border', 'border-white/10'];
+            const inactiveClasses = ['text-gray-400', 'hover:bg-white/5', 'hover:text-white', 'border-transparent'];
+
+            if (tab === 'login') {
+                // Show Login
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('animate-fade-in');
+                registerForm.classList.add('hidden');
+                
+                // Update Button Styles
+                tabLogin.classList.add(...activeClasses);
+                tabLogin.classList.remove(...inactiveClasses.filter(c => c !== 'border-transparent')); // remove hover styling
+                
+                tabRegister.classList.remove(...activeClasses);
+                tabRegister.classList.add(...inactiveClasses);
+            } else {
+                // Show Register
+                registerForm.classList.remove('hidden');
+                registerForm.classList.add('animate-fade-in');
+                loginForm.classList.add('hidden');
+
+                // Update Button Styles
+                tabRegister.classList.add(...activeClasses);
+                tabRegister.classList.remove(...inactiveClasses.filter(c => c !== 'border-transparent'));
+
+                tabLogin.classList.remove(...activeClasses);
+                tabLogin.classList.add(...inactiveClasses);
+            }
+        }
+
+        // Login handler
+        document.getElementById('login-button').addEventListener('click', function() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            const errorDiv = document.getElementById('login-error');
+
+            if (!username || !password) {
+                errorDiv.textContent = 'Заполните все поля';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            errorDiv.classList.add('hidden');
+            this.disabled = true;
+            this.innerHTML = '<span>ВХОД...</span>';
+
+            if (window.customevent && window.customevent.callServer) {
+                window.customevent.callServer('server:user:account:login', username, password)
+                    .then(function(response) {
+                        if (response && response.status) {
+                            // Сохраняем логин если отмечено "Запомнить меня"
+                            saveLogin(username, rememberMe);
+                            
+                            // Успешный вход - закрываем меню и переходим к выбору персонажа
+                            if (window.mp && window.mp.trigger) {
+                                window.mp.trigger('ee8f3f8479b79', 'login:success', JSON.stringify(response));
+                            }
+                            // Закрываем меню авторизации
+                            if (window.mp && window.mp.trigger) {
+                                window.mp.trigger('ee8f3f8479b79', 'login:close');
+                            }
+                        } else {
+                            // Ошибка входа
+                            errorDiv.textContent = response && response.text ? response.text : 'Неверный логин или пароль';
+                            errorDiv.classList.remove('hidden');
+                            document.getElementById('login-button').disabled = false;
+                            document.getElementById('login-button').innerHTML = '<span>ВОЙТИ НА СЕРВЕР</span><i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>';
+                            lucide.createIcons();
+                        }
+                    })
+                    .catch(function(error) {
+                        errorDiv.textContent = 'Ошибка подключения к серверу';
+                        errorDiv.classList.remove('hidden');
+                        document.getElementById('login-button').disabled = false;
+                        document.getElementById('login-button').innerHTML = '<span>ВОЙТИ НА СЕРВЕР</span><i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>';
+                        lucide.createIcons();
+                    });
+            }
+        });
+
+        // Register handler
+        document.getElementById('register-button').addEventListener('click', function() {
+            const username = document.getElementById('register-username').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const repeatPassword = document.getElementById('register-repeat-password').value;
+            const errorDiv = document.getElementById('register-error');
+
+            if (!username || !email || !password || !repeatPassword) {
+                errorDiv.textContent = 'Заполните все поля';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (password !== repeatPassword) {
+                errorDiv.textContent = 'Пароли не совпадают';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorDiv.textContent = 'Пароль должен быть не менее 6 символов';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            errorDiv.classList.add('hidden');
+            this.disabled = true;
+            this.innerHTML = '<span>РЕГИСТРАЦИЯ...</span>';
+
+            if (window.customevent && window.customevent.callServer) {
+                window.customevent.callServer('server:user:account:register', username, password, email, '')
+                    .then(function(response) {
+                        if (response && response.status) {
+                            // Успешная регистрация
+                            if (window.customevent && window.customevent.triggerClient) {
+                                window.customevent.triggerClient('auth:register:success');
+                            }
+                            // Переключаемся на вкладку входа
+                            switchTab('login');
+                            document.getElementById('login-username').value = username;
+                        } else {
+                            // Ошибка регистрации
+                            errorDiv.textContent = response && response.text ? response.text : 'Ошибка регистрации';
+                            errorDiv.classList.remove('hidden');
+                            document.getElementById('register-button').disabled = false;
+                            document.getElementById('register-button').innerHTML = '<span>СОЗДАТЬ АККАУНТ</span><i data-lucide="user-check" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>';
+                            lucide.createIcons();
+                        }
+                    })
+                    .catch(function(error) {
+                        errorDiv.textContent = 'Ошибка подключения к серверу';
+                        errorDiv.classList.remove('hidden');
+                        document.getElementById('register-button').disabled = false;
+                        document.getElementById('register-button').innerHTML = '<span>СОЗДАТЬ АККАУНТ</span><i data-lucide="user-check" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>';
+                        lucide.createIcons();
+                    });
+            }
+        });
+
+        // Enter key handlers
+        document.getElementById('login-username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('login-button').click();
+            }
+        });
+        document.getElementById('login-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('login-button').click();
+            }
+        });
+        document.getElementById('register-username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('register-button').click();
+            }
+        });
+        document.getElementById('register-email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('register-button').click();
+            }
+        });
+        document.getElementById('register-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('register-button').click();
+            }
+        });
+        document.getElementById('register-repeat-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('register-button').click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{
+    "boombox.error.service_not_implemented": {
+        "ru": "Сервис {service} пока не реализован",
+        "en": "Service {service} is not implemented yet",
+        "de": "Service {service} ist noch nicht implementiert",
+        "es": "El servicio {service} aún no está implementado",
+        "kr": "서비스 {service}가 아직 구현되지 않았습니다",
+        "pl": "Usługa {service} nie jest jeszcze zaimplementowana",
+        "ro": "Serviciul {service} nu este încă implementat",
+        "rs": "Servis {service} još nije implementiran"
+    },
+    "boombox.error.invalid_service": {
+        "ru": "Неверный музыкальный сервис: {service}",
+        "en": "Invalid music service: {service}",
+        "de": "Ungültiger Musikdienst: {service}",
+        "es": "Servicio de música no válido: {service}",
+        "kr": "잘못된 음악 서비스: {service}",
+        "pl": "Nieprawidłowa usługa muzyczna: {service}",
+        "ro": "Serviciu de muzică invalid: {service}",
+        "rs": "Nevažeći muzički servis: {service}"
+    },
+    "boombox.error.search_failed": {
+        "ru": "Ошибка поиска: {error}",
+        "en": "Search error: {error}",
+        "de": "Suchfehler: {error}",
+        "es": "Error de búsqueda: {error}",
+        "kr": "검색 오류: {error}",
+        "pl": "Błąd wyszukiwania: {error}",
+        "ro": "Eroare de căutare: {error}",
+        "rs": "Greška u pretraživanju: {error}"
+    },
+    "boombox.error.track_info_failed": {
+        "ru": "Ошибка получения информации о треке: {error}",
+        "en": "Failed to get track info: {error}",
+        "de": "Fehler beim Abrufen der Track-Informationen: {error}",
+        "es": "Error al obtener información de la pista: {error}",
+        "kr": "트랙 정보를 가져오지 못했습니다: {error}",
+        "pl": "Nie udało się pobrać informacji o utworze: {error}",
+        "ro": "Nu s-au putut obține informații despre melodie: {error}",
+        "rs": "Greška pri dobijanju informacija o pesmi: {error}"
+    },
+    "boombox.error.stream_url_failed": {
+        "ru": "Ошибка получения URL потока: {error}",
+        "en": "Failed to get stream URL: {error}",
+        "de": "Fehler beim Abrufen der Stream-URL: {error}",
+        "es": "Error al obtener la URL del stream: {error}",
+        "kr": "스트림 URL을 가져오지 못했습니다: {error}",
+        "pl": "Nie udało się pobrać URL strumienia: {error}",
+        "ro": "Nu s-a putut obține URL-ul streamului: {error}",
+        "rs": "Greška pri dobijanju URL-a streama: {error}"
+    },
+    "boombox.error.api_key_missing": {
+        "ru": "API ключ не настроен для сервиса {service}",
+        "en": "API key is not configured for service {service}",
+        "de": "API-Schlüssel ist für den Dienst {service} nicht konfiguriert",
+        "es": "La clave API no está configurada para el servicio {service}",
+        "kr": "서비스 {service}에 대한 API 키가 구성되지 않았습니다",
+        "pl": "Klucz API nie jest skonfigurowany dla usługi {service}",
+        "ro": "Cheia API nu este configurată pentru serviciul {service}",
+        "rs": "API ključ nije konfigurisan za servis {service}"
+    },
+    "boombox.error.cant_use_here": {
+        "ru": "Вы не можете использовать бумбокс в этом месте",
+        "en": "You cannot use boombox here",
+        "de": "Sie können hier keine Boombox verwenden",
+        "es": "No puedes usar el boombox aquí",
+        "kr": "여기서는 붐박스를 사용할 수 없습니다",
+        "pl": "Nie możesz tutaj używać boomboxa",
+        "ro": "Nu poți folosi boombox-ul aici",
+        "rs": "Ne možete koristiti boombox ovde"
+    },
+    "boombox.error.play_failed": {
+        "ru": "Ошибка воспроизведения: {error}",
+        "en": "Playback error: {error}",
+        "de": "Wiedergabefehler: {error}",
+        "es": "Error de reproducción: {error}",
+        "kr": "재생 오류: {error}",
+        "pl": "Błąd odtwarzania: {error}",
+        "ro": "Eroare de redare: {error}",
+        "rs": "Greška pri reprodukciji: {error}"
+    },
+    "boombox.error.no_results_found": {
+        "ru": "Ничего не найдено",
+        "en": "No results found",
+        "de": "Keine Ergebnisse gefunden",
+        "es": "No se encontraron resultados",
+        "kr": "결과를 찾을 수 없습니다",
+        "pl": "Nie znaleziono wyników",
+        "ro": "Nu s-au găsit rezultate",
+        "rs": "Nisu pronađeni rezultati"
+    }
+} 

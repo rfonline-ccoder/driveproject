@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Project HUD</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563eb',
+                            dark: '#0f172a',
+                            glow: 'rgba(37, 99, 235, 0.5)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .zone-green { box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
+        .zone-red { box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+        .zone-gray { box-shadow: 0 0 15px rgba(148, 163, 184, 0.2); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-enter {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+
+        .admin-glow {
+            animation: pulse-red 2.2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.35); }
+            50%      { box-shadow: 0 0 18px rgba(239, 68, 68, 0.65); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white w-full h-screen relative">
+
+    <!-- BACKGROUND IMAGE SIMULATOR -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1605218427306-635ba2439af2?q=80&w=2574&auto=format&fit=crop" 
+             alt="Game World Background" 
+             class="w-full h-full object-cover opacity-80 filter brightness-75">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-slate-900/40"></div>
+    </div>
+
+    <!-- HUD CONTAINER -->
+    <div class="relative z-10 w-full h-full flex flex-col justify-between p-8 pointer-events-none">
+
+        <!-- TOP RIGHT: LOGO + ADMIN MODE + SERVER INFO -->
+        <div class="absolute top-8 right-8 flex flex-col items-end gap-5 animate-enter">
+            
+            <!-- Логотип + ADMIN MODE в одной строке -->
+            <div class="flex items-center gap-4">
+                <img src="images/logo.png" 
+                     alt="Drive Project Logo" 
+                     class="h-12 w-auto object-contain drop-shadow-2xl">
+
+                <!-- ADMIN MODE справа от логотипа -->
+                <div class="glass-panel w-36 h-11 rounded-[6px] flex items-center justify-center gap-2
+                            bg-gradient-to-br from-red-800/50 to-red-900/40 
+                            border border-red-500/60 text-red-300 font-bold text-xs uppercase tracking-wider
+                            admin-glow hover:scale-105 transition-all duration-300 pointer-events-auto cursor-default">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    <span>Admin mode</span>
+                </div>
+            </div>
+
+            <!-- Server Info Panel -->
+            <div class="glass-panel px-5 py-2.5 rounded-lg flex items-center gap-6">
+                <!-- Online Count -->
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-gray-400 font-bold tracking-wider uppercase">Онлайн</span>
+                    <div class="flex items-center gap-1.5 text-blue-400">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span class="font-bold text-white text-lg leading-none">482</span>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="w-px h-8 bg-white/10"></div>
+
+                <!-- Player ID -->
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-gray-400 font-bold tracking-wider uppercase">ID Игрока</span>
+                    <div class="flex items-center gap-1.5 text-blue-400">
+                        <i data-lucide="hash" class="w-4 h-4"></i>
+                        <span class="font-bold text-white text-lg leading-none">105</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM LEFT: MAP + MONEY + ZONE -->
+        <div class="absolute bottom-10 left-10 flex items-end gap-6 animate-enter" style="animation-delay: 0.2s;">
+            
+            <!-- Minimap -->
+            <div class="relative w-48 h-48 rounded-full border-2 border-white/10 bg-black/40 backdrop-blur-sm flex items-center justify-center group">
+                <span class="text-xs text-white/30 font-medium uppercase tracking-widest group-hover:text-white/60 transition-colors">Minimap Area</span>
+                <div class="absolute inset-2 rounded-full border border-white/5"></div>
+                <div class="absolute w-3 h-3 bg-white rounded-full shadow-[0_0_10px_white] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute w-32 h-32 bg-gradient-to-t from-blue-500/20 to-transparent rounded-full opacity-50 blur-xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
+            </div>
+
+            <!-- Money + Zone -->
+            <div class="flex flex-col gap-3 mb-2">
+                <div class="flex flex-col gap-2">
+                    <div class="glass-panel pl-3 pr-6 py-2 rounded-r-lg rounded-l-md border-l-4 border-l-green-500 w-56 transform transition-transform hover:scale-105">
+                        <div class="flex items-center gap-3">
+                            <div class="p-1.5 bg-green-500/20 rounded-md text-green-400">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">На руках</span>
+                                <span class="text-lg font-bold text-white tracking-wide" id="cash-display">12 450 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel pl-3 pr-6 py-2 rounded-r-lg rounded-l-md border-l-4 border-l-blue-500 w-56 transform transition-transform hover:scale-105">
+                        <div class="flex items-center gap-3">
+                            <div class="p-1.5 bg-blue-500/20 rounded-md text-blue-400">
+                                <i data-lucide="credit-card" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">В банке</span>
+                                <span class="text-lg font-bold text-white tracking-wide" id="bank-display">1 040 200 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="zone-indicator" 
+                     class="glass-panel mt-1 px-4 py-2 rounded-lg flex items-center justify-between gap-3 border border-white/10 cursor-pointer pointer-events-auto hover:bg-white/5 transition-all duration-300 w-56">
+                    <div class="flex items-center gap-2">
+                        <i id="zone-icon" data-lucide="shield-check" class="w-4 h-4 text-green-400"></i>
+                        <span class="text-xs font-bold text-gray-300 uppercase tracking-wider">Текущая зона</span>
+                    </div>
+                    <div id="zone-badge" class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-xs font-bold border border-green-500/30 zone-green shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                        ЗЕЛЕНАЯ
+                    </div>
+                </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        const formatMoney = (amount) => {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+        };
+
+        const playerData = {
+            cash: 12450000,
+            bank: 120000000
+        };
+
+        document.getElementById('cash-display').innerText = formatMoney(playerData.cash);
+        document.getElementById('bank-display').innerText = formatMoney(playerData.bank);
+
+        const zones = [
+            { type: 'green', label: 'ЗЕЛЕНАЯ', colorClass: 'text-green-400', bgClass: 'bg-green-500/20', borderClass: 'border-green-500/30', glowClass: 'zone-green', icon: 'shield-check' },
+            { type: 'gray', label: 'СЕРАЯ', colorClass: 'text-gray-300', bgClass: 'bg-slate-500/30', borderClass: 'border-gray-500/30', glowClass: 'zone-gray', icon: 'shield' },
+            { type: 'red', label: 'КРАСНАЯ', colorClass: 'text-red-500', bgClass: 'bg-red-500/20', borderClass: 'border-red-500/30', glowClass: 'zone-red', icon: 'skull' }
+        ];
+
+        let currentZoneIndex = 0;
+        const zoneIndicator = document.getElementById('zone-indicator');
+        const zoneBadge = document.getElementById('zone-badge');
+        const zoneIcon = document.getElementById('zone-icon');
+
+        zoneIndicator.addEventListener('click', () => {
+            currentZoneIndex = (currentZoneIndex + 1) % zones.length;
+            const zone = zones[currentZoneIndex];
+
+            zoneBadge.innerText = zone.label;
+            zoneBadge.className = `px-2 py-0.5 rounded text-xs font-bold border shadow transition-all duration-300 ${zone.bgClass} ${zone.colorClass} ${zone.borderClass} ${zone.glowClass}`;
+            
+            zoneIcon.className = `w-4 h-4 transition-colors duration-300 ${zone.colorClass}`;
+            zoneIcon.setAttribute('data-lucide', zone.icon);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

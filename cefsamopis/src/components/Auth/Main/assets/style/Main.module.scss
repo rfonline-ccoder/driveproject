@@ -1,0 +1,169 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.main {
+  position: absolute;
+  top: pxToRem(333px, );
+  left: pxToRem(108px, );
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: pxToRem(20px, );
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: pxToRem(5px, );
+
+    .title {
+      text-transform: uppercase;
+      color: white;
+      font-family: "DIN Pro";
+      font-size: pxToRem(44px, );
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+
+    .description {
+      width: pxToRem(300px, );
+
+      color: #fff;
+      opacity: 0.5;
+      font-family: "DIN Pro";
+      font-size: pxToRem(18px, );
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+
+      margin-bottom: pxToRem(10px, );
+    }
+
+    .circles {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(10px, );
+
+      .circle {
+        width: pxToRem(10px, );
+        height: pxToRem(10px, );
+
+        border-radius: 100%;
+      }
+    }
+  }
+
+  .fields {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: pxToRem(18px, );
+
+    .field {
+      flex-shrink: 0;
+
+      width: pxToRem(432px, );
+      height: pxToRem(86px, );
+
+      border-radius: pxToRem(5.4px, );
+      outline-width: pxToRem(3.2px, );
+      background-color: rgba(255, 255, 255, 0.1);
+      outline: pxToRem(3px, ) solid rgba(255, 255, 255, 0.4);
+
+      display: flex;
+      align-items: center;
+
+      padding: 0 pxToRem(21.6px, );
+
+      .input {
+        background: transparent;
+        user-select: none;
+        outline: none;
+        border: none;
+
+        width: 100%;
+
+        color: white;
+        font-family: "DIN Pro";
+        font-size: pxToRem(21.6px, );
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+
+        &::placeholder {
+          color: #9A9CA1;
+          font-family: "DIN Pro";
+          font-size: pxToRem(21.6px, );
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+      }
+    }
+  }
+
+  .help {
+    width: pxToRem(432px, );
+
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "DIN Pro";
+    font-size: pxToRem(15px, );
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    & a {
+      color: #45B2EF;
+      text-decoration: underline;
+    }
+  }
+
+  .button {
+    cursor: pointer;
+    position: relative;
+    width: pxToRem(432px, );
+    height: pxToRem(86.4px, );
+    border: none;
+    outline: none;
+    background: linear-gradient(90deg, rgb(44, 148, 207) 0%, rgb(69, 178, 239) 100%);
+    color: white;
+    font-size: pxToRem(21.6px, );
+    border-radius: pxToRem(5.4px, );
+    font-family: "DIN Pro";
+    overflow: hidden;
+    text-transform: uppercase;
+    outline: pxToRem(3.24px, ) solid rgb(69, 178, 239, 0.4);
+
+    &:hover {
+      transition: opacity 0.8s ease;
+      opacity: 0.8;
+    }
+  }
+}
+
+.fade-move, /* apply transition to moving elements */
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.5s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* ensure leaving items are taken out of layout flow so that moving
+   animations can be calculated correctly. */
+.fade-leave-active {
+  position: absolute;
+}

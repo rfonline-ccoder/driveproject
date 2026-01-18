@@ -1,0 +1,135 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.default {
+  position: relative;
+  width: pxToRem(197px, );
+  height: pxToRem(197px, );
+
+  .standart {
+    cursor: pointer;
+    position: relative;
+    width: pxToRem(197px, );
+    height: pxToRem(197px, );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: pxToRem(12px, );
+    border: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(7, 5, 3, 0.50);
+
+    .text {
+      position: absolute;
+      bottom: pxToRem(12px, );
+
+      width: pxToRem(173px, );
+      color: var(--Icon---color-icon-primary, #FFF);
+      text-align: center;
+
+      /* Body 2 */
+      font-family: "DIN Pro";
+      font-size: pxToRem(16px, );
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+      /* 24px */
+      letter-spacing: pxToRem(0.8px, );
+    }
+
+    .img {
+      position: absolute;
+      top: pxToRem(12px, );
+
+      pointer-events: none;
+      max-width: pxToRem(173px, );
+      flex-shrink: 0;
+    }
+
+    .take {
+      pointer-events: none;
+      position: absolute;
+      top: pxToRem(10px, );
+      left: pxToRem(10px, );
+
+      width: pxToRem(16px, );
+      height: pxToRem(16px, );
+    }
+
+    .count {
+      position: absolute;
+      top: pxToRem(10px, );
+      right: pxToRem(10px, );
+
+      width: pxToRem(24px, );
+      height: pxToRem(24px, );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 100%;
+      background: var(--Background---color-background-backing, rgba(255, 255, 255, 0.10));
+
+      color: var(--Text---color-text-primary, #FFF);
+
+      /* Caption */
+      font-family: "DIN Pro";
+      font-size: pxToRem(14px, );
+      font-style: normal;
+      font-weight: 500;
+      line-height: 125%;
+      /* 17.5px */
+      text-transform: uppercase;
+    }
+  }
+
+  .multi {
+    width: pxToRem(197px, );
+    height: pxToRem(197px, );
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: pxToRem(20px, );
+  }
+
+  .mini {
+    width: pxToRem(88px, );
+    height: pxToRem(88px, );
+
+    border-radius: pxToRem(12px, );
+    border: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(7, 5, 3, 0.50);
+
+    .img {
+      top: pxToRem(17px, );
+      max-width: pxToRem(81px, );
+    }
+
+    .take {
+      top: pxToRem(6px, );
+      left: pxToRem(6px, );
+
+      width: pxToRem(12px, );
+      height: pxToRem(12px, );
+    }
+
+    .count {
+      top: pxToRem(6px, );
+      right: pxToRem(6px, );
+    }
+  }
+
+  .zero {
+    pointer-events: none;
+    width: pxToRem(197px, );
+    height: pxToRem(197px, );
+  }
+}

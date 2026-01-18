@@ -1,0 +1,79 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.case-wrapper {
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.8519vh;
+  display: flex;
+  flex-direction: column;
+  border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.15);
+  border-radius: pxToRem(12px, );
+  background: rgba(255, 255, 255, 0.04);
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .count {
+    position: absolute;
+    z-index: 2;
+    top: 1.8519vh;
+    left: 1.8519vh;
+    display: flex;
+    gap: pxToRem(6px, );
+    background-color: rgba(255, 255, 255, 0.04);
+    border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.7407vh;
+    padding: pxToRem(6px, ) pxToRem(8px, );
+    color: rgba(255, 255, 255, 0.5);
+
+    span {
+      color: rgba(255, 255, 255, 1);
+    }
+  }
+
+  .img {
+    display: flex;
+    width: 100%;
+    height: 18.7963vh;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .footer {
+    height: 2.7778vh;
+    display: flex;
+    flex-direction: row;
+    // width: 100%;
+    justify-content: space-between;
+
+    .name {
+      color: #fff;
+      font-size: 1.8519vh;
+      font-weight: 500;
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(6px, );
+      color: #fff;
+      font-size: 1.8519vh;
+      font-weight: 500;
+
+      &-img {
+        width: pxToRem(20px, );
+        height: pxToRem(20px, );
+      }
+    }
+  }
+}

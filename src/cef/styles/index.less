@@ -1,0 +1,173 @@
+@import './_variables.less';
+@import './_reset.less';
+@import './_fonts.less';
+@import './_mixin.less';
+
+html {
+  font-size: @base-font-size;
+  line-height: @base-line-height;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  .adaptive-font-size(@base-font-size);
+  .safe-area();
+  overflow: hidden;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// Базовые классы для адаптивности
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  .adaptive-padding(16px);
+}
+
+.flex {
+  .adaptive-flex();
+}
+
+.grid {
+  .adaptive-grid();
+}
+
+// Адаптивные отступы
+.margin {
+  &-sm { .adaptive-margin(8px); }
+  &-md { .adaptive-margin(16px); }
+  &-lg { .adaptive-margin(24px); }
+}
+
+.padding {
+  &-sm { .adaptive-padding(8px); }
+  &-md { .adaptive-padding(16px); }
+  &-lg { .adaptive-padding(24px); }
+}
+
+// Адаптивные шрифты
+.text {
+  &-sm { .adaptive-font-size(14px); }
+  &-md { .adaptive-font-size(16px); }
+  &-lg { .adaptive-font-size(18px); }
+  &-xl { .adaptive-font-size(24px); }
+}
+
+// Адаптивные иконки
+.icon {
+  &-sm { 
+    .adaptive-width(16px);
+    .adaptive-height(16px);
+  }
+  &-md { 
+    .adaptive-width(24px);
+    .adaptive-height(24px);
+  }
+  &-lg { 
+    .adaptive-width(32px);
+    .adaptive-height(32px);
+  }
+}
+
+// Адаптивные кнопки
+.button {
+  .adaptive-padding(12px);
+  .adaptive-font-size(16px);
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// Адаптивные инпуты
+.input {
+  .adaptive-padding(12px);
+  .adaptive-font-size(16px);
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  
+  &:focus {
+    outline: none;
+    border-color: #666;
+  }
+}
+
+// Адаптивные карточки
+.card {
+  .adaptive-padding(16px);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+// Адаптивные модальные окна
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  .adaptive-padding(24px);
+  .adaptive-width(480px);
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  
+  &-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+  }
+}
+
+// Адаптивные таблицы
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th, td {
+    .adaptive-padding(12px);
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  th {
+    font-weight: 600;
+  }
+}
+
+// Адаптивные списки
+.list {
+  list-style: none;
+  
+  &-item {
+    .adaptive-padding(12px);
+    border-bottom: 1px solid #eee;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+} 

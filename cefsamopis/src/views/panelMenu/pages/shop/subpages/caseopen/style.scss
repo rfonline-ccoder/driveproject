@@ -1,0 +1,484 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.caseopen-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .info {
+    position: relative;
+    margin-top: 3.7037vh;
+    display: flex;
+    box-sizing: border-box;
+    padding: 5.5556vh;
+    width: 83%;
+    height: 26.1111vh;
+    border-radius: pxToRem(12px, );
+
+    background: var(--Background---color-background-block-accent, radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), rgba(255, 255, 255, 0.04));
+
+    justify-content: space-between;
+
+    .left {
+      display: flex;
+      z-index: 4;
+      flex-direction: column;
+      align-items: start;
+      justify-content: center;
+
+      .count {
+        color: var(--Text---color-text-secondary, rgba(255, 255, 255, 0.50));
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(18px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: pxToRem(0.9px, );
+
+        &-number {
+          color: var(--Text---color-text-primary, #FFF);
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(18px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: 0.9px;
+        }
+      }
+
+      .name {
+        color: #FFF;
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(36px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 125%;
+        letter-spacing: pxToRem(0.9px, );
+      }
+
+      .buy {
+        margin-top: pxToRem(12px, );
+
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: pxToRem(6px, );
+
+        width: pxToRem(182px, );
+        height: pxToRem(56px, );
+
+        border-radius: pxToRem(8px, );
+        background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+        &:hover {
+          transition: opacity 0.2s ease;
+          opacity: 0.8;
+        }
+      }
+    }
+
+    .right {
+      display: flex;
+      z-index: 4;
+      flex-direction: column;
+      align-items: end;
+      justify-content: center;
+
+      .btns {
+        display: flex;
+        align-items: center;
+        gap: pxToRem(12px, );
+
+        &-box {
+          cursor: pointer;
+
+          width: pxToRem(162px, );
+          height: pxToRem(56px, );
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          border-radius: pxToRem(8px, );
+          background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+          color: var(--Common---color-common-brand, #45B2EF);
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(16px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: pxToRem(0.8px, );
+
+          &:hover {
+            transition: all 0.2s ease;
+
+            color: var(--Text---color-text-primary, #FFF);
+            background: var(--Background---color-background-button, linear-gradient(270deg, rgba(255, 255, 255, 0.00) 0%, rgba(0, 0, 0, 0.14) 100%), linear-gradient(0deg, rgba(69, 178, 239, 0.80) 0%, rgba(69, 178, 239, 0.80) 100%), #030814);
+          }
+        }
+      }
+
+      .countPerOpen {
+        margin-top: 2.4074vh;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+
+
+        &-text {
+          color: var(--Text---color-text-secondary, rgba(255, 255, 255, 0.50));
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(16px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: pxToRem(0.8px, );
+        }
+
+        &-list {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          column-gap: 0.7407vh;
+
+          &-item {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.3333vh;
+            height: 3.3333vh;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.4815vh;
+            font-weight: 500;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 8px;
+            background: radial-gradient(124.45% 141.42% at 0% 0%,
+                rgba(69, 178, 239, 0.08),
+                rgba(69, 178, 239, 0) 100%)
+              /* Предупреждение: градиент использует вращение, не поддерживаемое CSS, и может работать не так, как ожидается. */
+              ,
+              radial-gradient(124.45% 141.42% at 100% 0%,
+                rgba(69, 178, 239, 0.15),
+                rgba(69, 178, 239, 0) 100%) rgba(255, 255, 255, 0.04);
+            transition: background 0.3s ease;
+
+            &:hover {
+              color: rgba(255, 255, 255, 0.8);
+              background: linear-gradient(270deg,
+                  rgba(255, 255, 255, 0),
+                  rgba(0, 0, 0, 0.14) 100%),
+                rgba(69, 178, 239, 0.6);
+            }
+
+            &.active {
+              color: #fff;
+              background: linear-gradient(270deg,
+                  rgba(255, 255, 255, 0),
+                  rgba(0, 0, 0, 0.14) 100%),
+                rgba(69, 178, 239, 0.8);
+            }
+          }
+        }
+      }
+    }
+
+    .image {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: pxToRem(400px, );
+      height: pxToRem(400px, );
+      flex-shrink: 0;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+
+      img {
+        // width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .Roll-pos {
+    position: relative;
+    width: 83%;
+
+    display: flex;
+    justify-content: center;
+
+    .Roll-arrow {
+      pointer-events: none;
+
+      position: absolute;
+      z-index: 5;
+      top: pxToRem(20px, );
+
+      width: pxToRem(30px, );
+      height: pxToRem(30px, );
+
+      &-botton {
+        transform: rotate(180deg);
+        top: pxToRem(305px, );
+      }
+    }
+  }
+
+  .Roll {
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 3.7037vh;
+    display: flex;
+    box-sizing: border-box;
+    padding: 5.5556vh;
+    width: 100%;
+    height: 26.1111vh;
+    border-radius: pxToRem(12px, );
+
+    background: var(--Background---color-background-block-accent, radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), rgba(255, 255, 255, 0.04));
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .Spin {
+      position: absolute;
+      top: 0;
+
+      transition: left 3000ms cubic-bezier(0.19, 1, 0.22, 1) 0s;
+
+      display: flex;
+      align-items: center;
+      gap: pxToRem(1px);
+
+      .Box {
+        flex-shrink: 0;
+        width: pxToRem(435px);
+        height: pxToRem(282px);
+
+        padding: 0 pxToRem(20px, );
+        padding-top: pxToRem(19px);
+
+        border-right: 1px solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        &-img {
+          pointer-events: none;
+
+          width: pxToRem(395px, );
+          height: pxToRem(203px, );
+        }
+
+        &-text {
+          width: 100%;
+          color: var(--Text---color-text-primary, #FFF);
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(20px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+        }
+      }
+
+      .rarity-common {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.10) 100%);
+        border-bottom: pxToRem(4px, ) solid #fff;
+      }
+
+      .rarity-uncommon {
+        background: linear-gradient(180deg, rgba(93, 255, 119, 0.02) 0%, rgba(93, 255, 119, 0.10) 100%);
+        border-bottom: pxToRem(4px, ) solid #5DFF77;
+      }
+
+      .rarity-epic {
+        background: linear-gradient(180deg, rgba(93, 197, 255, 0.02) 0%, rgba(93, 197, 255, 0.10) 100%);
+        border-bottom: pxToRem(4px, ) solid #5DC5FF;
+      }
+
+      .rarity-legendary {
+        background: linear-gradient(180deg, rgba(255, 190, 64, 0.02) 0%, rgba(255, 190, 64, 0.10) 100%);
+        border-bottom: pxToRem(4px, ) solid #FFBE40;
+      }
+
+      .rarity-relic {
+        background: linear-gradient(180deg, rgba(240, 37, 74, 0.02) 0%, rgba(240, 37, 74, 0.10) 100%);
+        border-bottom: pxToRem(4px, ) solid #F0254A;
+      }
+    }
+  }
+
+  .Finish {
+    position: absolute;
+    z-index: 5;
+
+    margin-top: -6.6%;
+
+    padding-top: pxToRem(229px, );
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &-img {
+      pointer-events: none;
+
+      width: pxToRem(871px);
+      height: pxToRem(448px);
+    }
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: pxToRem(40px, );
+
+      &-text {
+        color: var(--Text---color-text-primary, #FFF);
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(36px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 125%;
+        letter-spacing: 0.9px;
+      }
+
+      &-btns {
+        display: flex;
+        align-items: center;
+        gap: pxToRem(20px, );
+
+        &-box {
+          cursor: pointer;
+          flex-shrink: 0;
+
+          width: pxToRem(250px, );
+          height: pxToRem(70px, );
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          border-radius: pxToRem(8px, );
+          background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+          color: var(--Text---color-text-secondary, rgba(255, 255, 255, 0.50));
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(20px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+
+          &:hover {
+            transition: all 0.4s ease;
+
+            color: var(--Text---color-text-primary, #FFF);
+            background: var(--Background---color-background-button, linear-gradient(270deg, rgba(255, 255, 255, 0.00) 0%, rgba(0, 0, 0, 0.14) 100%), linear-gradient(0deg, rgba(69, 178, 239, 0.80) 0%, rgba(69, 178, 239, 0.80) 100%), #030814);
+          }
+        }
+      }
+    }
+  }
+
+  .Finish-back-common {
+    background: url('./assets/linesWhite.png') #030814dc;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .Finish-back-upCommon {
+    background: url('./assets/linesYellow.png') #030814dc;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .items {
+    width: 100%;
+    margin-top: 7.4074vh;
+    display: flex;
+    flex-direction: column;
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgb(255, 255, 255);
+      font-size: 2.2222vh;
+      font-weight: 500;
+      line-height: 125%;
+      letter-spacing: 2.5%;
+      margin-bottom: 3.7037vh;
+    }
+
+    .list {
+      //   height: 64.8148vh;
+      display: grid;
+      gap: 1.8519vh;
+      grid-template-columns: repeat(auto-fill, minmax(38.2778vh, 1fr));
+      //   overflow-y: auto;
+      padding-right: 0.9259vh;
+
+      &::-webkit-scrollbar {
+        width: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: none;
+      }
+    }
+  }
+}
+
+.list-move,
+/* apply transition to moving elements */
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.5s ease;
+}
+
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* ensure leaving items are taken out of layout flow so that moving
+   animations can be calculated correctly. */
+.list-leave-active {
+  position: absolute;
+}

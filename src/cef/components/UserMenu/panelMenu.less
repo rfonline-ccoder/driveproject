@@ -1,0 +1,217 @@
+.panelMenu_wallpapper {
+  position: absolute;
+  z-index: 10;
+  top: 0vh;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  font-family: "DIN Pro";
+  color: #fff;
+  background: radial-gradient(53.73% 88.64% at 80.96% 80.48%,
+      rgba(123, 204, 250, 0.05) 0%,
+      rgba(123, 204, 250, 0) 100%),
+    #030814;
+}
+
+.panelMenu_conteiner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4vh;
+  box-sizing: border-box;
+  padding: 2.5rem 3.75rem;
+
+  &_nav {
+    width: 100%;
+    height: 5.7vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &-panel {
+      display: flex;
+      gap: 1.2vh;
+      align-items: flex-start;
+      margin-right: auto;
+
+      &_item {
+        cursor: pointer;
+        height: 5.7vh;
+        width: 5.7vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.45vh;
+        gap: 1vh;
+        overflow: hidden;
+        transition: background 0.33s, width 0.33s;
+
+        & span {
+          position: absolute;
+          opacity: 0;
+          transition: opacity 0.33s;
+          text-wrap: nowrap;
+        }
+
+        & p {
+          display: flex;
+        }
+
+        & p svg {
+          fill: #ffffff3f;
+          transition: fill 0.33s;
+          width: 1.9vh;
+          height: 1.9vh;
+          object-fit: contain;
+        }
+
+        &.selected {
+          width: 13vh;
+          padding: 0 1.65vh;
+          background: linear-gradient(270deg,
+              rgba(255, 255, 255, 0) 0%,
+              rgba(0, 0, 0, 0.14) 100%),
+            linear-gradient(0deg,
+              rgba(69, 178, 239, 0.8),
+              rgba(69, 178, 239, 0.8)),
+            #030814;
+
+          & span {
+            position: relative;
+            width: fit-content;
+            opacity: 1;
+            font-size: 1.6vh;
+            font-weight: 500;
+          }
+
+          & p svg {
+            fill: #fff;
+          }
+        }
+
+        &:not(.selected):hover {
+          background: rgba(255, 255, 255, 0.04);
+        }
+
+        &:not(.selected):hover p svg {
+          fill: #45b2ef;
+        }
+      }
+    }
+
+    &-info {
+      display: flex;
+      gap: 1vh;
+      align-items: center;
+      height: 100%;
+
+      &_login {
+        height: 5.7vh;
+        width: fit-content;
+        gap: 1.65vh;
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 1.65vh;
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.16vh solid rgba(255, 255, 255, 0.15);
+        border-radius: 0.8vh;
+
+        & span {
+          font-size: 1.6vh;
+          font-weight: 500;
+        }
+
+        & img {
+          height: 5.7vh;
+          min-width: 5.7vh;
+          border-radius: 0.8vh;
+        }
+      }
+
+      &_donate {
+        height: 5.7vh;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 1.65vh;
+        padding: 0 0 0 1.65vh;
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.16vh solid rgba(255, 255, 255, 0.15);
+        border-radius: 0.8vh;
+
+        &-add {
+          min-width: 5.7vh;
+          height: 5.7vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 0.8vh;
+          background: rgba(255, 255, 255, 0.04);
+          transition: background 0.33s;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.12);
+          }
+        }
+
+        & span {
+          display: flex;
+          align-items: center;
+          gap: 0.65vh;
+          font-size: 1.6vh;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  &_content {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+  }
+
+  &_footer {
+    position: absolute;
+    bottom: 1.875rem;
+    display: flex;
+
+    &-close {
+      display: flex;
+      align-items: center;
+      gap: 1vh;
+      text-transform: uppercase;
+      cursor: pointer;
+
+      & a {
+        width: fit-content;
+        padding: 0 1vh;
+        height: 3.2vh;
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.16vh solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.8vh;
+        display: flex;
+        align-items: center;
+        font-size: 1.4vh;
+        font-weight: 500;
+        justify-content: center;
+        transition: background 0.33s;
+      }
+
+      & p {
+        width: 2vh;
+        font-weight: 500;
+        font-size: 1.4vh;
+      }
+
+      &:hover a {
+        background: rgba(255, 255, 255, 0.16);
+      }
+    }
+  }
+}
+

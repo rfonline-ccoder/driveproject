@@ -1,0 +1,124 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(40px, );
+
+  .list {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: pxToRem(20px, );
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+
+    .item {
+      padding-top: pxToRem(30px, );
+      padding-left: pxToRem(30px, );
+      padding-right: pxToRem(14px, );
+
+      width: pxToRem(738px, );
+      height: pxToRem(756px, );
+
+      display: flex;
+      flex-direction: column;
+      gap: pxToRem(30px, );
+
+      border-radius: pxToRem(12px, );
+      border: pxToRem(1px, ) solid var(--Outline---color-outline-divider, rgba(255, 255, 255, 0.15));
+      background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+      &-title {
+        color: #FFF;
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(24px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 125%;
+        letter-spacing: pxToRem(0.6px, );
+      }
+
+      &-table {
+        display: flex;
+        flex-direction: column;
+
+        &-box {
+          padding: pxToRem(30px, ) pxToRem(30px, );
+
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          border-bottom: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+
+          &-block {
+            color: var(--Text---color-text-secondary, rgba(255, 255, 255, 0.50));
+
+            font-family: "DIN Pro";
+            font-size: pxToRem(18px, );
+            font-style: normal;
+            font-weight: 500;
+            line-height: 150%;
+            letter-spacing: pxToRem(0.9px, );
+          }
+
+          .item-table-box-date {
+            width: pxToRem(150px, );
+          }
+
+          .item-table-box-text {
+            color: white;
+            width: pxToRem(303px, );
+          }
+
+          .item-table-box-state {
+            text-align: right;
+            width: pxToRem(125px, );
+          }
+        }
+
+        &-header {
+          padding: pxToRem(20px, ) pxToRem(30px, );
+
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          border-radius: pxToRem(8px, );
+          background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+          .item-table-box-date {
+            width: pxToRem(150px, );
+          }
+
+          .item-table-box-text {
+            width: pxToRem(303px, );
+          }
+
+          .item-table-box-state {
+            text-align: right;
+            width: pxToRem(125px, );
+          }
+        }
+
+        .green {
+          color: #1FAF50;
+        }
+
+        .red {
+          color: #af1f1f;
+        }
+      }
+    }
+  }
+}

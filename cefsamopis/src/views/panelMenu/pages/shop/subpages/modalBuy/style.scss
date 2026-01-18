@@ -1,0 +1,297 @@
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.modalBuy {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(3, 8, 20, 0.5);
+
+  .inner {
+    position: relative;
+    width: pxToRem(496px, );
+    height: pxToRem(547px, );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: pxToRem(30px, );
+
+    border-radius: pxToRem(18px, );
+    background: radial-gradient(310.68% 141.42% at 0% 0%, rgba(69, 178, 239, 0.08) 0%, rgba(69, 178, 239, 0.00) 100%), radial-gradient(186.26% 141.42% at 100% 0%, rgba(69, 178, 239, 0.15) 0%, rgba(69, 178, 239, 0.00) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%), #030814;
+
+    .header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &-text {
+        color: #FFF;
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(20px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+      }
+
+      &-close {
+        cursor: pointer;
+
+        width: pxToRem(36px, );
+        height: pxToRem(36px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: pxToRem(8px, );
+        background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+        &:hover {
+          transition: opacity 0.4s ease;
+          opacity: 0.8;
+        }
+
+        &-img {
+          pointer-events: none;
+
+          width: pxToRem(18px, );
+          height: pxToRem(18px, );
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .item {
+      position: relative;
+      width: 100%;
+      margin: pxToRem(20px, ) 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      height: pxToRem(243px, );
+
+      border-radius: pxToRem(12px, );
+      border: pxToRem(1px, ) solid var(--Outline---color-outline-divider, rgba(255, 255, 255, 0.15));
+      background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+      &-add {
+        position: absolute;
+        top: pxToRem(20px, );
+        left: pxToRem(20px, );
+
+        width: pxToRem(36px, );
+        height: pxToRem(36px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: pxToRem(8px, );
+        border: pxToRem(1px, ) solid var(--Outline---color-outline-divider-low, rgba(255, 255, 255, 0.07));
+        background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+        &-img {
+          pointer-events: none;
+
+          width: pxToRem(18px, );
+          height: pxToRem(18px, );
+        }
+      }
+
+      &-img {
+        pointer-events: none;
+
+        width: pxToRem(396px, );
+        height: pxToRem(203px, );
+      }
+    }
+
+    .rarity-common {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border-bottom: pxToRem(4px, ) solid #fff;
+    }
+
+    .rarity-uncommon {
+      background: linear-gradient(180deg, rgba(93, 255, 119, 0.02) 0%, rgba(93, 255, 119, 0.10) 100%);
+      border-bottom: pxToRem(4px, ) solid #5DFF77;
+    }
+
+    .rarity-epic {
+      background: linear-gradient(180deg, rgba(93, 197, 255, 0.02) 0%, rgba(93, 197, 255, 0.10) 100%);
+      border-bottom: pxToRem(4px, ) solid #5DC5FF;
+    }
+
+    .rarity-legendary {
+      background: linear-gradient(180deg, rgba(255, 190, 64, 0.02) 0%, rgba(255, 190, 64, 0.10) 100%);
+      border-bottom: pxToRem(4px, ) solid #FFBE40;
+    }
+
+    .rarity-relic {
+      background: linear-gradient(180deg, rgba(240, 37, 74, 0.02) 0%, rgba(240, 37, 74, 0.10) 100%);
+      border-bottom: pxToRem(4px, ) solid #F0254A;
+    }
+
+    .info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: pxToRem(12px, );
+
+      .name {
+        color: var(--Text---color-text-primary, #FFF);
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(20px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+      }
+
+      .price {
+        display: flex;
+        align-items: center;
+        gap: pxToRem(10px, );
+
+        .discount {
+          background-color: rgba(255, 255, 255, 0.04);
+          border: pxToRem(1px, ) solid rgba(255, 255, 255, 0.07);
+          border-radius: pxToRem(8px, );
+
+          padding: pxToRem(3.5px, ) pxToRem(4px, );
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          border-radius: pxToRem(8px, );
+          border: pxToRem(1px, ) solid var(--Rarity---color-rarity-five, #F0254A);
+          background: var(--Common---color-common-dismiss, #FF3629);
+
+          color: var(--Text---color-text-primary, #FFF);
+          font-family: "DIN Pro";
+          font-size: pxToRem(14px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 125%;
+          text-transform: uppercase;
+        }
+
+        .text {
+          display: flex;
+          align-items: center;
+          gap: pxToRem(6px, );
+
+          &-value {
+            color: var(--Text---color-text-primary, #FFF);
+            text-align: right;
+
+            font-family: "DIN Pro";
+            font-size: pxToRem(20px, );
+            font-style: normal;
+            font-weight: 500;
+            line-height: 150%;
+          }
+
+          &-coin {
+            width: pxToRem(18px, );
+            height: pxToRem(18px, );
+          }
+        }
+
+        .discountNumber {
+          position: relative;
+          display: inline-block;
+
+          color: var(--Text---color-text-primary, #FFF);
+
+          font-family: "DIN Pro";
+          font-size: pxToRem(16px, );
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: pxToRem(0.8px, );
+
+          opacity: 0.25;
+
+          &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 60%;
+            /* Чтобы линия была в центре текста */
+            width: 100%;
+            /* Линия займет всю ширину текста */
+            height: pxToRem(1px, );
+            /* Толщина линии */
+            background: white;
+            /* Цвет линии */
+            transform: rotate(-5deg);
+            /* Наклон линии */
+            transform-origin: left center;
+            /* Устанавливаем точку поворота */
+          }
+        }
+      }
+    }
+
+    .btns {
+      width: 100%;
+      padding: 0 pxToRem(30px, );
+      position: absolute;
+      bottom: pxToRem(30px, );
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &-box {
+        cursor: pointer;
+
+        flex-shrink: 0;
+        width: pxToRem(212px, );
+        height: pxToRem(56px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: pxToRem(8px, );
+        background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+        color: var(--Text---color-text-secondary, rgba(255, 255, 255, 0.50));
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(16px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+        letter-spacing: pxToRem(0.8px, );
+
+        &:hover {
+          transition: all 0.6s ease;
+
+          color: var(--Text---color-text-primary, #FFF);
+          background: var(--Background---color-background-button, linear-gradient(270deg, rgba(255, 255, 255, 0.00) 0%, rgba(0, 0, 0, 0.14) 100%), linear-gradient(0deg, rgba(69, 178, 239, 0.80) 0%, rgba(69, 178, 239, 0.80) 100%), #030814);
+        }
+      }
+    }
+  }
+}

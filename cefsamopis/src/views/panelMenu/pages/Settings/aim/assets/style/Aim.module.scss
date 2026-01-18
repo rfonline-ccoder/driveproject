@@ -1,0 +1,261 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.aim {
+  display: flex;
+  flex-direction: column;
+  gap: pxToRem(20px, );
+
+  .time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .box {
+      position: relative;
+      flex-shrink: 0;
+      width: 50%;
+      height: pxToRem(240px, );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &-scope {
+        pointer-events: none;
+        position: relative;
+        z-index: 2;
+
+        width: pxToRem(51px, );
+        height: pxToRem(51px, );
+      }
+
+      &-back {
+        pointer-events: none;
+        position: absolute;
+        width: 100%;
+        height: pxToRem(240px, );
+      }
+    }
+  }
+
+  .box {
+    width: 100%;
+    height: pxToRem(90px, );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 pxToRem(30px, );
+
+    border-radius: pxToRem(12px, );
+    background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+    &-title {
+      color: var(--Text---color-text-primary, #FFF);
+
+      font-family: "DIN Pro";
+      font-size: pxToRem(20px, );
+      font-style: normal;
+      font-weight: 500;
+      line-height: 150%;
+    }
+
+    &-view {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(10px, );
+
+      &-block {
+        cursor: pointer;
+
+        width: pxToRem(80px, );
+        height: pxToRem(60px, );
+
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: pxToRem(10px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &-scope {
+          width: pxToRem(36px, );
+          height: pxToRem(36px, );
+        }
+
+        &-active {
+          background: radial-gradient(circle at 80% 0, #45b1ef2d 0%, rgba(69, 178, 239, 0) 100%);
+        }
+      }
+    }
+
+    &-toggle {
+      cursor: pointer;
+
+      position: relative;
+      width: pxToRem(68px, );
+      height: pxToRem(36px, );
+
+      padding: 0 pxToRem(4px, );
+
+      display: flex;
+      align-items: center;
+
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: pxToRem(36px, );
+
+      &-circle {
+        position: absolute;
+        left: pxToRem(4px, );
+
+        width: pxToRem(28px, );
+        height: pxToRem(28px, );
+
+        border-radius: 100%;
+
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      &-circle-active {
+        transition: all 0.4s ease;
+
+        left: pxToRem(37px, );
+        background: white;
+      }
+    }
+
+    &-progress {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(20px, );
+
+      &-range {
+        height: pxToRem(6px, );
+      }
+
+      input[type="range"] {
+        appearance: none;
+
+        width: pxToRem(345px, );
+
+        border-radius: pxToRem(12px, );
+        background: #FFFFFF0D;
+
+        outline: none;
+
+        background-image: linear-gradient(#45B2EF, #45B2EF);
+        background-size: 70% 100%;
+        background-repeat: no-repeat;
+
+        cursor: pointer;
+      }
+
+      input[type=range]::-webkit-slider-runnable-track {
+        -webkit-appearance: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        border-radius: 100%;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+
+        width: pxToRem(16px, );
+        height: pxToRem(16px, );
+
+        border-radius: 100%;
+        background: #FFFFFF;
+      }
+
+      // & input[type="range"] {
+      //   /* removing default appearance */
+      //   -webkit-appearance: none;
+      //   appearance: none;
+      //   /* creating a custom design */
+      //   width: 100%;
+      //   background: transparent;
+      //   border: none;
+      // }
+
+      // /* Track: webkit browsers */
+      // & input[type="range"]::-webkit-slider-runnable-track {
+      //   background: transparent;
+      //   border: none;
+      // }
+
+      // /* Thumb: webkit */
+      // & input[type="range"]::-webkit-slider-thumb {
+      //   /* removing default appearance */
+      //   -webkit-appearance: none;
+      //   appearance: none;
+      //   /* creating a custom design */
+      //   height: pxToRem(13px);
+      //   width: pxToRem(13px);
+      //   background-color: #fff;
+      //   border-radius: 100%;
+      //   padding-bottom: pxToRem(10px);
+      // }
+
+      &-text {
+        width: pxToRem(35px, );
+        text-align: right;
+        color: var(--Text---color-text-primary, #FFF);
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(20px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+      }
+    }
+
+    &-list {
+      display: flex;
+      align-items: center;
+      gap: pxToRem(20px, );
+
+      &-controller {
+        cursor: pointer;
+        
+        width: pxToRem(36px, );
+        height: pxToRem(36px, );
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: pxToRem(8px, );
+        background: var(--Background---color-background-block, rgba(255, 255, 255, 0.04));
+
+        &-img {
+          pointer-events: none;
+
+          width: pxToRem(18px, );
+          height: pxToRem(18px, );
+          flex-shrink: 0;
+        }
+      }
+
+      &-text {
+        width: pxToRem(288px, );
+
+        color: var(--Text---color-text-primary, #FFF);
+        text-align: center;
+
+        font-family: "DIN Pro";
+        font-size: pxToRem(20px, );
+        font-style: normal;
+        font-weight: 500;
+        line-height: 150%;
+      }
+    }
+  }
+}

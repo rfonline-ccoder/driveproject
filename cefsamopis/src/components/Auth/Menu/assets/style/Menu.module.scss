@@ -1,0 +1,39 @@
+// @import "@/assets/css/pxToRem.scss";
+
+@use "sass:math";
+
+@function pxToRem($pxValue, $scale: 1) {
+  @return math.div($pxValue, 16px) * $scale * 1rem;
+}
+
+.menu {
+  position: absolute;
+  top: pxToRem(21px, );
+  left: pxToRem(21px, );
+
+  display: flex;
+  align-items: center;
+  gap: pxToRem(40px, );
+
+  .logo {
+    pointer-events: none;
+    
+    width: pxToRem(40px, );
+    height: pxToRem(40px, );
+  }
+
+  .link {
+    cursor: pointer;
+
+    color: #9A9CA1;
+    font-family: "DIN Pro";
+    font-size: pxToRem(24px, );
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .active {
+    color: #FFF;
+  }
+}

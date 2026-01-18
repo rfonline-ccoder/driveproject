@@ -1,0 +1,334 @@
+
+.panelMenu_conteiner_content-cars {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 3vh;
+
+  &_main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.7vh;
+    width: 100%;
+
+    &-header {
+      width: 99%;
+      display: flex;
+      align-items: center;
+      gap: 1.7vh;
+
+      &_input {
+        position: relative;
+        width: 100%;
+        height: 5.6vh;
+        display: flex;
+        align-items: center;
+
+        & svg {
+          position: absolute;
+          left: 1.6vh;
+          z-index: 1;
+        }
+
+        & input {
+          width: 100%;
+          height: 100%;
+          background: rgba(255, 255, 255, 0.04);
+          border: 0.16vh solid rgba(255, 255, 255, 0.07);
+          outline: none;
+          padding: 0vh;
+          margin: 0vh;
+          color: #fff;
+          font-weight: 500;
+          box-sizing: border-box;
+          font-size: 1.6vh;
+          text-indent: 4.6vh;
+          border-radius: 0.8vh;
+          transition: border 0.33s, background 0.33s;
+
+          &:focus {
+            background: rgba(255, 255, 255, 0.11);
+            border: 0.16vh solid rgba(255, 255, 255, 0.16);
+          }
+        }
+      }
+    }
+
+    &-cars {
+      position: relative;
+      width: 100%;
+      height: fit-content;
+      max-height: 100%;
+      overflow-y: auto;
+      display: grid;
+      row-gap: 1vh;
+      grid-template-columns: repeat(auto-fit, minmax(33vh, 0.6fr));
+
+      &::-webkit-scrollbar {
+        width: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 0.4vh;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: none;
+      }
+
+      &_item {
+        position: relative;
+        width: 97%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.16vh solid rgba(255, 255, 255, 0.15);
+        border-radius: 1.1vh;
+        display: flex;
+        flex-direction: column;
+        transition: background 0.3s;
+        cursor: pointer;
+
+        &:not(.active):hover {
+          background: rgba(255, 255, 255, 0.11);
+        }
+
+        &::before {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          content: "";
+          opacity: 0;
+          transition: opacity 0.33s;
+          background: radial-gradient(289.36% 113.12% at 0% 0%,
+              rgba(69, 178, 239, 0.08) 0%,
+              rgba(69, 178, 239, 0) 100%),
+            radial-gradient(100% 186% at 100% 0%,
+              rgba(69, 178, 239, 0.15) 0%,
+              rgba(69, 178, 239, 0) 100%),
+            rgba(255, 255, 255, 0.04);
+        }
+
+        &.active {
+          &::before {
+            opacity: 1;
+          }
+        }
+
+        &-image {
+          width: 100%;
+          height: 17.037vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: radial-gradient(289.36% 113.12% at 0% 0%,
+              rgba(69, 178, 239, 0.06) 0%,
+              rgba(69, 178, 239, 0) 100%),
+            rgba(3, 8, 20, 0.25);
+          border-radius: 1.1vh;
+          z-index: 123;
+
+          & img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+          }
+        }
+
+        &-text {
+          height: 6.0185vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          z-index: 123;
+
+          & span {
+            font-weight: 500;
+            font-size: 1.7vh;
+          }
+
+          &__inner {
+            position: absolute;
+            left: 0;
+            top: 0;
+            margin: 1.7593vh 0 0 2.1296vh;
+            display: flex;
+            align-items: center;
+            gap: 1vh;
+            z-index: 124;
+
+            & p {
+              height: 3vh;
+              width: fit-content;
+              border-radius: 0.4vh;
+              padding: 0 1vh;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: #030814;
+              font-size: 1.6vh;
+              font-weight: 500;
+              background-color: #fff;
+            }
+
+            &-type {
+              display: flex;
+              align-items: center;
+              gap: 0.6vh;
+              font-size: 1.6vh;
+              font-weight: 500;
+              color: #45b2ef;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &_info {
+    display: flex;
+    flex-direction: column;
+    gap: 2.6vh;
+    align-items: center;
+    text-align: center;
+    width: 0%;
+    animation: expandWidth100 1s forwards;
+
+    & img {
+      width: 100%;
+      object-fit: contain;
+      height: 38.4vh;
+    }
+
+    & span {
+      font-weight: 500;
+      font-size: 2.6vh;
+    }
+
+    &-switchPage {
+      display: flex;
+      align-items: center;
+      gap: 3vh;
+
+      &__item {
+        display: flex;
+        align-items: center;
+        gap: 1.1vh;
+        cursor: pointer;
+
+        &:hover {
+          & a {
+            background: rgba(255, 255, 255, 0.13);
+          }
+
+          & p {
+            color: #fff;
+          }
+        }
+
+        &.active {
+          & a::before {
+            opacity: 1;
+          }
+
+          & p {
+            color: #45b2ef;
+          }
+        }
+
+        & p {
+          color: rgba(255, 255, 255, 0.5);
+          font-size: 1.6vh;
+          font-weight: 500;
+          transition: color 0.33s;
+        }
+
+        & a {
+          position: relative;
+          width: 3.1vh;
+          height: 3.1vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.33s;
+          background: rgba(255, 255, 255, 0.04);
+          border: 0.16vh solid rgba(255, 255, 255, 0.07);
+          border-radius: 0.6vh;
+          overflow: hidden;
+
+          & span {
+            z-index: 123;
+            font-size: 1.6vh;
+            font-weight: 500;
+          }
+
+          &::before {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            content: "";
+            opacity: 0;
+            transition: opacity 0.33s;
+            background: linear-gradient(270deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(0, 0, 0, 0.14) 100%),
+              linear-gradient(0deg,
+                rgba(69, 178, 239, 0.8),
+                rgba(69, 178, 239, 0.8)),
+              #030814;
+          }
+        }
+      }
+    }
+
+    &-specs {
+      width: 100%;
+      display: grid;
+      gap: 1vh;
+      grid-template-columns: repeat(auto-fit, minmax(15.7407vh, 0.8fr));
+
+      & > .car_specification-wrapper {
+        display: flex;
+        align-items: start;
+        flex-direction: column;
+        padding: 1.8519vh;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1.1111vh;
+
+        & > .header {
+          font-size: 1.4815vh;
+          color: rgba(255, 255, 255, 0.5);
+          line-height: 2.2222vh;
+        }
+
+        & > .value {
+          font-size: 1.8519vh;
+          font-weight: 500;
+          line-height: 2.7778vh;
+          display: flex;
+          align-items: center;
+          gap: 0.5vh;
+
+          & > .icon {
+            width: 1vh;
+            height: 1vh;
+            border-radius: 50%;
+            background: #45b2ef;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes expandWidth100 {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
